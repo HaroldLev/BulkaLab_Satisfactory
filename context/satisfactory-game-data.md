@@ -1,8 +1,29 @@
 # Satisfactory — Données du jeu
 
-> **Source** : Wiki officiel Satisfactory (https://satisfactory.wiki.gg/)
-> **Version** : 1.0+
-> **Dernière mise à jour** : 2026-02-14
+> **Dernière mise à jour** : 2026-12-27
+> **Assets et carte** : Satisfactory **1.2.5.3**
+
+## Sources de vérité dans BulkaLab
+
+Il existe actuellement **deux jeux de données distincts** :
+
+1. **Dataset applicatif initial**, utilisé par l’interface dans `src/data/` : **122 items, 157 recettes et 55 bâtiments**, auxquels s’ajoutent les ressources, combustibles et `map-data.json`. C’est la source de vérité pour les valeurs affichées par l’application actuelle.
+2. **Extraction des Docs officielles 1.2.5.3**, réalisée localement depuis `CommunityResources/Docs/en-US.json` : **872 recettes, 190 items, 546 bâtiments, 13 ressources, 546 catégories de bâtiments et 565 schematics**. Cette extraction plus exhaustive n’est pas encore fusionnée avec le dataset applicatif.
+
+Les assets locaux contiennent **750 icônes optimisées**. Le matching actuel relie **107/122 items** et **53/55 bâtiments** ; les autres entrées utilisent volontairement un fallback à initiales. La carte contient **608 ressources, 118 disques durs, 106 somersloops et 1 242 slugs**.
+
+Pour toute modification :
+
+- utiliser les JSON de `src/data/` pour l’application ;
+- ne pas présenter l’extraction Docs comme déjà intégrée à l’interface ;
+- vérifier la version du jeu avant de modifier une recette, une puissance ou un ratio ;
+- consulter `docs/game-assets.md` pour les icônes, la carte, les sources et les droits.
+
+## Aide-mémoire historique 1.0+
+
+> **Source historique** : Wiki Satisfactory (https://satisfactory.wiki.gg/)
+
+Les tableaux ci-dessous sont un aide-mémoire initial pour la version 1.0+, **pas une extraction exhaustive ni la source de vérité 1.2.5.3**. Vérifier les valeurs dans les JSON applicatifs ou les Docs officielles avant de les utiliser dans un calcul.
 
 ## 📦 Items de base (Tiers 0-1)
 

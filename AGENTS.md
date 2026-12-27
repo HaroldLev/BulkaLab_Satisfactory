@@ -1,91 +1,98 @@
 # AGENTS.md — BulkaLab Satisfactory
 
-## 🎮 À propos du projet
+## À propos du projet
 
-**BulkaLab Satisfactory** est une application web dédiée au jeu **Satisfactory** (Coffee Stain Studios).
-L'objectif est de créer une suite d'outils pour aider les joueurs à optimiser leurs usines :
-- Calculateurs de chaînes de production
-- Visualisation des recettes et ratios
-- Base de données des items, bâtiments et ressources
-- Planificateur d'usine
+**BulkaLab Satisfactory** est une application web communautaire dédiée à **Satisfactory** (Coffee Stain Studios). Elle aide les joueurs à :
 
-## 🔗 Repository GitHub
+- consulter les items, recettes, bâtiments et ressources ;
+- calculer et optimiser leurs chaînes de production ;
+- visualiser les ratios et la carte des ressources ;
+- planifier leurs usines.
+
+## Repository GitHub
 
 - **URL** : https://github.com/HaroldLev/BulkaLab_Satisfactory
 - **Owner** : HaroldLev
 - **Branche principale** : `main`
 
-## 📁 Structure du projet
+Ne pousser ou publier des changements externes que dans la limite de l’autorisation de l’utilisateur.
 
-```
+## Structure du projet
+
+```text
 06_Satisfactory/
-├── .vibe/
-│   ├── config.json            # Configuration Vibe
-│   └── skills/                # Skills Vibe réutilisables
-│       ├── project-context/   # Contexte projet partagé
-│       ├── satisfactory-data/ # Données du jeu Satisfactory
-│       └── satisfactory-calculator/ # Calculateurs de production
-├── context/                   # Fichiers de contexte pour l'IA
-│   ├── project-overview.md    # Vue d'ensemble du projet
-│   ├── satisfactory-game-data.md # Données du jeu (items, recettes)
-│   └── tech-stack.md          # Stack technique
-├── docs/                      # Documentation utilisateur/dev
-├── src/                       # Code source de l'app web
-├── public/                    # Assets statiques
-├── AGENTS.md                  # Ce fichier
+├── .vibe/skills/              # Skills Vibe réutilisables
+├── context/
+│   ├── project-overview.md    # État actuel, vision et roadmap
+│   ├── satisfactory-game-data.md
+│   └── tech-stack.md
+├── docs/
+│   ├── README.md
+│   └── game-assets.md         # Sources, extraction et droits des assets
+├── public/assets/             # Icônes WebP, carte et NOTICE.txt
+├── src/                       # Application React + TypeScript
+├── AGENTS.md
 └── README.md
 ```
 
-## 🤖 Skills disponibles
+## Skills disponibles
 
-Ce projet utilise des **skills Vibe** pour fournir du contexte spécialisé :
+| Skill | Quand l’utiliser |
+|---|---|
+| `project-context` | Au début de chaque session sur ce projet |
+| `satisfactory-data` | Items, recettes, bâtiments, ressources et sources de données |
+| `satisfactory-calculator` | Calculs de production, ratios et optimisation |
 
-| Skill | Description | Quand l'utiliser |
-|-------|-------------|------------------|
-| `satisfactory-data` | Données du jeu (items, recettes, bâtiments, ressources) | Pour toute question sur les données du jeu |
-| `satisfactory-calculator` | Calculateurs de production et ratios | Pour calculer des chaînes de production |
-| `project-context` | Contexte général du projet BulkaLab | Au début de chaque session pour charger le contexte |
+Charger aussi `vibe:skill-creator` avant de créer ou modifier un `SKILL.md`.
 
-## 📋 Conventions
+## Conventions
 
-### Langage
-- **Code** : Anglais (noms de variables, fonctions, commentaires)
-- **Documentation** : Français (README, docs, contexte)
-- **Commit messages** : Français ou Anglais, au choix
+- **Code** : anglais pour les identifiants et commentaires.
+- **Documentation et interface** : français.
+- **Commits** : français ou anglais, avec le trailer Mistral Vibe requis par l’environnement.
+- Préserver le travail non commité et ne pas écraser de changements sans les avoir lus.
 
-### Fichiers de contexte
-- Les fichiers dans `context/` sont lus au début de chaque session
-- Ils doivent être mis à jour à chaque évolution significative du projet
-- Format : Markdown avec sections claires
+## Workflow de session
 
-### Skills
-- Chaque skill dans `skills/` suit le format Vibe (SKILL.md avec frontmatter)
-- Les skills sont chargés à la demande via l'outil `skill`
-- Ils peuvent être mis à jour à tout moment
+1. Charger `project-context`, puis lire les trois fichiers de `context/` dans l’ordre indiqué.
+2. Charger les skills spécialisés nécessaires.
+3. Pour toute question de données, distinguer le dataset applicatif initial de l’extraction officielle 1.2.5.3.
+4. Après une évolution significative, mettre à jour le contexte et les skills concernés.
+5. Vérifier TypeScript, le build et le parcours navigateur affecté avant de déclarer le travail terminé.
+6. Proposer le commit/push ; ne publier que si l’utilisateur l’a autorisé.
 
-## 🔄 Workflow de mise à jour du contexte
+## Stack technique actuelle
 
-À chaque session de travail :
-1. Lire `context/project-overview.md` pour le contexte général
-2. Charger les skills pertinents via `skill` si nécessaire
-3. Mettre à jour les fichiers de contexte à la fin de la session si des changements ont été faits
+- **Frontend** : React 18 + TypeScript strict + Vite 6.
+- **Styling** : Tailwind CSS 3, CSS global et Lucide React.
+- **État** : `useState` / `useMemo`, sans state manager global.
+- **Navigation** : hash routing maison dans `src/App.tsx`, sans React Router.
+- **Données** : JSON locaux dans `src/data/`.
+- **Assets** : WebP dans `public/assets/`, avec fallbacks à initiales.
+- **Carte** : implémentation custom dans `src/pages/MapPage.tsx`.
+- **Commandes** : `npm run dev`, `npx tsc -b`, `npm run build`, `npm run preview`.
 
-## 🛠️ Stack technique (prévue)
+Détails : `context/tech-stack.md`.
 
-- **Frontend** : React + TypeScript + Vite (ou Next.js)
-- **Styling** : Tailwind CSS
-- **State** : React Context / Zustand
-- **Data** : JSON local pour les données du jeu
-- **Déploiement** : Vercel
+## Données et assets du jeu
 
-## 📚 Ressources Satisfactory
+- Le dataset applicatif contient actuellement **122 items, 157 recettes et 55 bâtiments**.
+- L’extraction Docs officielle **1.2.5.3** est plus exhaustive mais n’est pas encore fusionnée avec ce dataset.
+- Ne jamais inventer une icône ou une correspondance de classe incertaine : conserver le fallback.
+- Ne pas committer les exports bruts, archives du jeu ou outils volumineux de `%LOCALAPPDATA%\BulkaLab\`.
+- Lire `docs/game-assets.md` avant toute extraction, modification ou redistribution d’assets.
+- Conserver `public/assets/NOTICE.txt` avec les icônes et la carte.
 
-- **Wiki officiel** : https://satisfactory.wiki.gg/
+## Ressources Satisfactory
+
+- **Wiki** : https://satisfactory.wiki.gg/
 - **Satisfactory Calculator** : https://satisfactory-calculator.com/
-- **Données du jeu** : Voir `context/satisfactory-game-data.md`
+- **Données projet** : `context/satisfactory-game-data.md`
+- **Assets et droits** : `docs/game-assets.md`
 
-## ⚠️ Notes importantes
+## Notes importantes
 
-- Ce projet est un **outil communautaire non officiel**
-- Satisfactory est une marque de **Coffee Stain Studios AB**
-- Les données du jeu peuvent changer avec les mises à jour — vérifier la version du jeu utilisée
+- Ce projet est un **outil communautaire non officiel**.
+- Satisfactory est une marque de **Coffee Stain Studios AB**.
+- Les assets extraits restent soumis aux droits de leurs ayants droit ; leur présence dans le dépôt ne vaut pas autorisation de redistribution.
+- Les données du jeu changent avec les mises à jour : toujours vérifier la version utilisée.

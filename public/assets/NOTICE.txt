@@ -1,0 +1,13 @@
+BulkaLab Satisfactory — Game asset notice
+
+Satisfactory is a trademark of Coffee Stain Studios AB.
+The icons, map textures and other game-derived assets in this directory were extracted locally from Satisfactory 1.2.5.3 for a non-official community project. No ownership is claimed over these assets.
+
+These assets remain subject to the rights of their respective owners. Their inclusion in this project does not grant redistribution rights. Check Coffee Stain Studios' applicable policy and obtain any required permission before public or commercial distribution.
+
+Full source and extraction notes:
+https://github.com/HaroldLev/BulkaLab_Satisfactory/blob/main/docs/game-assets.md
+
+Extraction tooling reference:
+https://github.com/valentinps/satisfactorymap
+Consult that project's AGPL-3.0 license before reusing its code.

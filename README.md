@@ -1,49 +1,66 @@
 # BulkaLab Satisfactory
 
-Application web dédiée au jeu **Satisfactory** — outils, calculateurs et ressources pour les ingénieurs de la planète MASSAGE-2 (AB).
+Application web communautaire dédiée à **Satisfactory** : base de connaissances, données de production et carte interactive de MASSAGE-2 (AB).
 
-## 🎯 Objectif
+## Application actuelle
 
-Créer une suite d'outils web pour aider les joueurs de Satisfactory à :
-- Calculer et optimiser leurs chaînes de production
-- Visualiser les recettes et les ratios
-- Planifier leurs usines
-- Accéder aux données du jeu (items, bâtiments, ressources)
+- **Vue d’ensemble** : statistiques, accès rapides et couverture des assets ;
+- **Items** : 122 items avec recherche, catégories et icônes du jeu ;
+- **Recettes** : 157 recettes standards et alternatives ;
+- **Bâtiments** : 55 bâtiments avec énergie, ports et recettes associées ;
+- **Carte interactive** : 608 ressources, 118 disques durs, 106 somersloops et 1 242 slugs, avec zoom, déplacement, filtres et coordonnées monde.
 
-## 🔗 Liens
+L’interface utilise un thème sombre premium responsive, des panneaux glassmorphism et des accents orange. Les URLs directes `#items`, `#recipes`, `#buildings` et `#map` sont supportées.
 
-- **GitHub** : [HaroldLev/BulkaLab_Satisfactory](https://github.com/HaroldLev/BulkaLab_Satisfactory)
-- **Jeu** : [Satisfactory](https://www.satisfactorygame.com/) par Coffee Stain Studios
+## Démarrage
 
-## 📁 Structure du projet
+Prérequis : Node.js 20+ et npm.
 
+```powershell
+npm install
+npm run dev
 ```
+
+Ouvrir **http://localhost:5173/**.
+
+```powershell
+npx tsc -b
+npm run build
+npm run preview
+```
+
+## Stack
+
+- React 18 + TypeScript strict ;
+- Vite 6 ;
+- Tailwind CSS 3 ;
+- Lucide React ;
+- données JSON locales et assets WebP.
+
+## Structure
+
+```text
 06_Satisfactory/
-├── .vibe/              # Configuration Vibe
-│   ├── config.json
-│   └── skills/         # Skills Vibe réutilisables
-│       ├── project-context/       # Contexte projet partagé
-│       ├── satisfactory-data/     # Données du jeu (items, recettes, bâtiments)
-│       └── satisfactory-calculator/ # Calculateurs de production
-├── context/            # Fichiers de contexte pour l'IA
-│   ├── project-overview.md
-│   ├── satisfactory-game-data.md
-│   └── tech-stack.md
-├── docs/               # Documentation
-├── src/                # Code source de l'application web
-├── public/             # Assets statiques
-├── AGENTS.md           # Instructions pour les agents IA
+├── .vibe/skills/          # Skills Vibe réutilisables
+├── context/               # Contexte projet, données et stack pour l'IA
+├── docs/                  # Documentation, dont game-assets.md
+├── public/assets/         # Icônes, carte et notice des assets
+├── src/                   # Application React
+├── AGENTS.md              # Instructions pour les agents IA
 └── README.md
 ```
 
-## 🛠️ Stack technique (prévue)
+## Documentation
 
-- **Frontend** : React / Next.js / TypeScript
-- **Styling** : Tailwind CSS
-- **Data** : JSON local + API Satisfactory (si disponible)
-- **Déploiement** : Vercel / Netlify
+- [Vue d’ensemble et roadmap](context/project-overview.md)
+- [Données du jeu](context/satisfactory-game-data.md)
+- [Stack technique](context/tech-stack.md)
+- [Sources, extraction et droits des assets](docs/game-assets.md)
 
-## 📝 Licence
+## Licence et marques
 
-Ce projet est un outil communautaire non officiel, non affilié à Coffee Stain Studios.
-Satisfactory est une marque déposée de Coffee Stain Studios AB.
+Ce projet est un outil communautaire non officiel, non affilié à Coffee Stain Studios. **Satisfactory est une marque de Coffee Stain Studios AB.**
+
+Les icônes et textures de carte extraites du jeu restent soumises aux droits de leurs ayants droit. Leur inclusion ne constitue pas une autorisation de redistribution ; consulter [docs/game-assets.md](docs/game-assets.md) et [public/assets/NOTICE.txt](public/assets/NOTICE.txt) avant toute diffusion publique ou commerciale.
+
+Repo : [HaroldLev/BulkaLab_Satisfactory](https://github.com/HaroldLev/BulkaLab_Satisfactory)

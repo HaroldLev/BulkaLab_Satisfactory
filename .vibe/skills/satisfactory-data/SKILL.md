@@ -5,7 +5,17 @@ description: Fournit les données du jeu Satisfactory (items, recettes, bâtimen
 
 # Satisfactory Data
 
-Données de référence pour le jeu **Satisfactory** (version 1.0+).
+Aide-mémoire pour **Satisfactory**. Les tableaux historiques ci-dessous ciblent la version 1.0+ ; les assets et la carte de BulkaLab sont extraits de la version **1.2.5.3**.
+
+## Sources BulkaLab à consulter en premier
+
+- **Application actuelle** : `src/data/` contient 122 items, 157 recettes et 55 bâtiments. C’est la source de vérité des valeurs affichées.
+- **Extraction officielle 1.2.5.3** : les Docs locales ont produit 872 recettes, 190 items et 546 bâtiments, mais ne sont pas encore fusionnées avec le dataset applicatif. Ne pas confondre ces deux sources.
+- **Assets** : 750 icônes WebP ; matching de 107/122 items et 53/55 bâtiments. Conserver le fallback à initiales lorsqu’aucune correspondance officielle fiable n’existe.
+- **Carte** : `src/data/map-data.json` contient 608 ressources, 118 disques durs, 106 somersloops et 1 242 slugs.
+- **Contexte détaillé** : lire `context/satisfactory-game-data.md` et, pour les assets, `docs/game-assets.md`.
+
+Toujours vérifier la version du jeu et la source avant de donner une valeur comme actuelle.
 
 ## 📦 Items et ressources
 
@@ -64,7 +74,7 @@ Données de référence pour le jeu **Satisfactory** (version 1.0+).
 | Blender | 75 MW | Tier 7 | Mélange de fluides |
 | Particle Accelerator | 500 MW | Tier 7 | Recettes nucléaires |
 
-### Vitesses d過clocking
+### Vitesses d’overclocking
 
 | Pourcentage | Multiplicateur vitesse | Multiplicateur énergie |
 |-------------|------------------------|------------------------|
@@ -98,7 +108,7 @@ Données de référence pour le jeu **Satisfactory** (version 1.0+).
 
 > Le débit réel dépend de la pureté du gisement : Impure (0.5x), Normal (1.0x), Pure (2.0x)
 
-## 🔄 Recettes Alternes (Alternates)
+## 🔄 Recettes alternatives (Alternates)
 
 Les recettes alternatives sont débloquées dans le **MAM** avec des **Hard Drives**.
 

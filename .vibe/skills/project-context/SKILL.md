@@ -27,9 +27,9 @@ L'objectif est de créer des outils pour aider les joueurs à optimiser leurs us
 │   ├── project-overview.md  # Vue d'ensemble et roadmap
 │   ├── satisfactory-game-data.md # Données du jeu (items, recettes)
 │   └── tech-stack.md        # Stack technique
-├── docs/                    # Documentation
-├── src/                     # Code source (à venir)
-├── public/                  # Assets statiques
+├── docs/                    # Documentation dont game-assets.md
+├── src/                     # Application React + TypeScript
+├── public/assets/           # Icônes WebP, carte et NOTICE.txt
 ├── AGENTS.md                # Instructions pour les agents IA
 └── README.md
 ```
@@ -38,9 +38,10 @@ L'objectif est de créer des outils pour aider les joueurs à optimiser leurs us
 
 Au début de chaque session, lis ces fichiers dans l'ordre :
 
-1. **`context/project-overview.md`** — Vision, roadmap, notes de session
-2. **`context/satisfactory-game-data.md`** — Données du jeu (items, recettes, bâtiments)
+1. **`context/project-overview.md`** — État actuel, roadmap et notes de session
+2. **`context/satisfactory-game-data.md`** — Dataset applicatif et extraction officielle
 3. **`context/tech-stack.md`** — Stack technique et conventions de code
+4. **`docs/game-assets.md`** — Obligatoire avant de modifier ou redistribuer les icônes/cartes
 
 ## 🤖 Skills disponibles
 
@@ -60,11 +61,15 @@ Au début de chaque session, lis ces fichiers dans l'ordre :
 À la fin de chaque session de travail :
 1. Mettre à jour `context/project-overview.md` avec les notes de session
 2. Mettre à jour `context/satisfactory-game-data.md` si de nouvelles données sont ajoutées
-3. Mettre à jour les skills si nécessaire
-4. Commit et push sur GitHub
+3. Mettre à jour les skills si nécessaire, après avoir chargé `vibe:skill-creator`
+4. Vérifier TypeScript, le build et le parcours navigateur affecté
+5. Proposer le commit/push ; ne publier que si l’utilisateur l’a autorisé
 
 ## ⚠️ Important
 
 - Ce projet est un **outil communautaire non officiel**
 - Satisfactory est une marque de **Coffee Stain Studios AB**
-- Vérifier la version du jeu pour les données (actuellement 1.0+)
+- Le dataset applicatif actuel contient 122 items, 157 recettes et 55 bâtiments ; les assets et la carte viennent de la version **1.2.5.3**
+- Ne pas confondre ce dataset avec l’extraction Docs officielle plus exhaustive, pas encore fusionnée
+- Conserver les fallbacks à initiales pour les correspondances incertaines
+- Lire `docs/game-assets.md` et conserver `public/assets/NOTICE.txt` pour toute modification ou redistribution d’assets

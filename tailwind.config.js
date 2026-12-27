@@ -5,17 +5,19 @@ export default {
     extend: {
       colors: {
         satisfied: {
-          orange: '#fa9549',
-          dark: '#1a1f2e',
-          darker: '#12151f',
-          panel: '#232a3d',
-          border: '#3a4358',
-          text: '#e8ecf4',
-          muted: '#8b94a8',
+          orange: '#ff9f43',
+          orangeLight: '#ffc47d',
+          dark: '#101622',
+          darker: '#070a0f',
+          panel: '#111827',
+          border: '#263146',
+          text: '#eef2f7',
+          muted: '#8b96ab',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'Segoe UI', 'system-ui', 'sans-serif'],
+        display: ['Space Grotesk', 'Inter', 'Segoe UI', 'sans-serif'],
         mono: ['JetBrains Mono', 'Consolas', 'monospace'],
       },
     },

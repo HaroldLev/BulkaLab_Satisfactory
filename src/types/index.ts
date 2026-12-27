@@ -36,6 +36,10 @@ export interface Item {
   isFluid?: boolean
   /** Couleur pour l'UI (hex) */
   color?: string
+  /** Icône extraite des fichiers du jeu */
+  icon?: string
+  /** Nom de classe Unreal officiel */
+  className?: string
 }
 
 export interface RecipeIO {
@@ -75,6 +79,10 @@ export interface Building {
   description?: string
   /** Vitesse de craft multiplicateur (ex: 1 pour la plupart) */
   craftSpeed?: number
+  /** Icône extraite des fichiers du jeu */
+  icon?: string
+  /** Nom de classe Unreal officiel */
+  className?: string
 }
 
 export interface ResourceNode {
@@ -102,6 +110,47 @@ export interface GeneratorFuel {
   powerOutput: number
   /** Consommation en items/min (ou m³/min pour fluides) */
   consumptionPerMin: number
+}
+
+export type MapMarkerType = 'resource' | 'crash' | 'somersloop' | 'slug'
+
+export interface MapMarker {
+  id: string
+  type: MapMarkerType
+  className?: string
+  name: string
+  nameFr: string
+  purity?: 'impure' | 'normal' | 'pure'
+  tier?: string
+  color?: string
+  /** Position dans l'espace de la carte native 8192 × 8192 */
+  x: number
+  y: number
+  /** Position monde en mètres [X, Y, Z] */
+  world: [number, number, number]
+  icon?: string
+  core?: string
+  metadata?: Record<string, unknown>
+}
+
+export interface MapData {
+  meta: {
+    gameVersion: string
+    generatedAt: string
+    mapSize: number
+    tileSize: number
+    counts: {
+      resources: number
+      crashSites: number
+      somersloops: number
+      slugs: number
+    }
+  }
+  resources: MapMarker[]
+  crashSites: MapMarker[]
+  somersloops: MapMarker[]
+  slugs: MapMarker[]
+  perimeter: [number, number][]
 }
 
 // ============================================================================
