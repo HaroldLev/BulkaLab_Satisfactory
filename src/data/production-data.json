@@ -1,7 +1,7 @@
 {
   "meta": {
     "gameVersion": "1.2.5.3",
-    "generatedAt": "2026-12-27T14:57:58.538740+00:00",
+    "generatedAt": "2026-12-27T17:12:30.569632+00:00",
     "source": "Satisfactory CommunityResources/Docs en-US.json + fr.json",
     "counts": {
       "items": 168,
@@ -39,7 +39,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/BP_ItemDescriptorPortableMiner_C.webp"
+      "icon": "/assets/icons/items/BP_ItemDescriptorPortableMiner_C.webp"
     },
     {
       "id": "Desc_AlienDNACapsule_C",
@@ -51,7 +51,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_AlienDNACapsule_C.webp"
+      "icon": "/assets/icons/items/Desc_AlienDNACapsule_C.webp"
     },
     {
       "id": "Desc_AlienPowerFuel_C",
@@ -63,7 +63,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_AlienPowerFuel_C.webp"
+      "icon": "/assets/icons/items/Desc_AlienPowerFuel_C.webp"
     },
     {
       "id": "Desc_AlienProtein_C",
@@ -75,7 +75,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_AlienProtein_C.webp"
+      "icon": "/assets/icons/items/Desc_AlienProtein_C.webp"
     },
     {
       "id": "Desc_AluminaSolution_C",
@@ -87,7 +87,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#d4a5b8",
-      "icon": "/public/assets/icons/items/Desc_AluminaSolution_C.webp"
+      "icon": "/assets/icons/items/Desc_AluminaSolution_C.webp"
     },
     {
       "id": "Desc_AluminumCasing_C",
@@ -99,7 +99,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#b8c4d0",
-      "icon": "/public/assets/icons/items/Desc_AluminumCasing_C.webp"
+      "icon": "/assets/icons/items/Desc_AluminumCasing_C.webp"
     },
     {
       "id": "Desc_AluminumIngot_C",
@@ -111,7 +111,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#c8d4e0",
-      "icon": "/public/assets/icons/items/Desc_AluminumIngot_C.webp"
+      "icon": "/assets/icons/items/Desc_AluminumIngot_C.webp"
     },
     {
       "id": "Desc_AluminumPlateReinforced_C",
@@ -123,7 +123,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#a85a3a",
-      "icon": "/public/assets/icons/items/Desc_AluminumPlateReinforced_C.webp"
+      "icon": "/assets/icons/items/Desc_AluminumPlateReinforced_C.webp"
     },
     {
       "id": "Desc_AluminumPlate_C",
@@ -135,7 +135,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#c8d4e0",
-      "icon": "/public/assets/icons/items/Desc_AluminumPlate_C.webp"
+      "icon": "/assets/icons/items/Desc_AluminumPlate_C.webp"
     },
     {
       "id": "Desc_AluminumScrap_C",
@@ -147,7 +147,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#a8b4c0",
-      "icon": "/public/assets/icons/items/Desc_AluminumScrap_C.webp"
+      "icon": "/assets/icons/items/Desc_AluminumScrap_C.webp"
     },
     {
       "id": "Desc_Battery_C",
@@ -159,7 +159,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#8ad44b",
-      "icon": "/public/assets/icons/items/Desc_Battery_C.webp",
+      "icon": "/assets/icons/items/Desc_Battery_C.webp",
       "energyValue": 6000
     },
     {
@@ -172,7 +172,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#6a9a3a",
-      "icon": "/public/assets/icons/items/Desc_Biofuel_C.webp",
+      "icon": "/assets/icons/items/Desc_Biofuel_C.webp",
       "energyValue": 450
     },
     {
@@ -185,7 +185,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#3a3a3a",
-      "icon": "/public/assets/icons/items/Desc_Cable_C.webp"
+      "icon": "/assets/icons/items/Desc_Cable_C.webp"
     },
     {
       "id": "Desc_CandyCane_C",
@@ -197,7 +197,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_CandyCane_C.webp"
+      "icon": "/assets/icons/items/Desc_CandyCane_C.webp"
     },
     {
       "id": "Desc_CartridgeChaos_C",
@@ -209,7 +209,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_CartridgeChaos_C.webp"
+      "icon": "/assets/icons/items/Desc_CartridgeChaos_C.webp"
     },
     {
       "id": "Desc_CartridgeSmartProjectile_C",
@@ -221,7 +221,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_CartridgeSmartProjectile_C.webp"
+      "icon": "/assets/icons/items/Desc_CartridgeSmartProjectile_C.webp"
     },
     {
       "id": "Desc_CartridgeStandard_C",
@@ -233,7 +233,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_CartridgeStandard_C.webp"
+      "icon": "/assets/icons/items/Desc_CartridgeStandard_C.webp"
     },
     {
       "id": "Desc_Cement_C",
@@ -245,7 +245,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#9a9a8a",
-      "icon": "/public/assets/icons/items/Desc_Cement_C.webp"
+      "icon": "/assets/icons/items/Desc_Cement_C.webp"
     },
     {
       "id": "Desc_CircuitBoardHighSpeed_C",
@@ -257,7 +257,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#3a5a8a",
-      "icon": "/public/assets/icons/items/Desc_CircuitBoardHighSpeed_C.webp"
+      "icon": "/assets/icons/items/Desc_CircuitBoardHighSpeed_C.webp"
     },
     {
       "id": "Desc_CircuitBoard_C",
@@ -269,7 +269,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#2a7a3a",
-      "icon": "/public/assets/icons/items/Desc_CircuitBoard_C.webp"
+      "icon": "/assets/icons/items/Desc_CircuitBoard_C.webp"
     },
     {
       "id": "Desc_Coal_C",
@@ -281,7 +281,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#3a3a3a",
-      "icon": "/public/assets/icons/items/Desc_Coal_C.webp",
+      "icon": "/assets/icons/items/Desc_Coal_C.webp",
       "energyValue": 300
     },
     {
@@ -294,7 +294,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#2a2a2a",
-      "icon": "/public/assets/icons/items/Desc_CompactedCoal_C.webp",
+      "icon": "/assets/icons/items/Desc_CompactedCoal_C.webp",
       "energyValue": 630
     },
     {
@@ -307,7 +307,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#2a6a4a",
-      "icon": "/public/assets/icons/items/Desc_ComputerSuper_C.webp"
+      "icon": "/assets/icons/items/Desc_ComputerSuper_C.webp"
     },
     {
       "id": "Desc_Computer_C",
@@ -319,7 +319,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#3a8a5a",
-      "icon": "/public/assets/icons/items/Desc_Computer_C.webp"
+      "icon": "/assets/icons/items/Desc_Computer_C.webp"
     },
     {
       "id": "Desc_CoolingSystem_C",
@@ -331,7 +331,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#3aa8d4",
-      "icon": "/public/assets/icons/items/Desc_CoolingSystem_C.webp"
+      "icon": "/assets/icons/items/Desc_CoolingSystem_C.webp"
     },
     {
       "id": "Desc_CopperDust_C",
@@ -343,7 +343,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#e89b69",
-      "icon": "/public/assets/icons/items/Desc_CopperDust_C.webp"
+      "icon": "/assets/icons/items/Desc_CopperDust_C.webp"
     },
     {
       "id": "Desc_CopperIngot_C",
@@ -355,7 +355,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#e07b39",
-      "icon": "/public/assets/icons/items/Desc_CopperIngot_C.webp"
+      "icon": "/assets/icons/items/Desc_CopperIngot_C.webp"
     },
     {
       "id": "Desc_CopperSheet_C",
@@ -367,7 +367,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#e07b39",
-      "icon": "/public/assets/icons/items/Desc_CopperSheet_C.webp"
+      "icon": "/assets/icons/items/Desc_CopperSheet_C.webp"
     },
     {
       "id": "Desc_CrystalOscillator_C",
@@ -379,7 +379,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#d44a8a",
-      "icon": "/public/assets/icons/items/Desc_CrystalOscillator_C.webp"
+      "icon": "/assets/icons/items/Desc_CrystalOscillator_C.webp"
     },
     {
       "id": "Desc_CrystalShard_C",
@@ -391,7 +391,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_CrystalShard_C.webp"
+      "icon": "/assets/icons/items/Desc_CrystalShard_C.webp"
     },
     {
       "id": "Desc_Crystal_C",
@@ -403,7 +403,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Crystal_C.webp"
+      "icon": "/assets/icons/items/Desc_Crystal_C.webp"
     },
     {
       "id": "Desc_Crystal_mk2_C",
@@ -415,7 +415,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Crystal_mk2_C.webp"
+      "icon": "/assets/icons/items/Desc_Crystal_mk2_C.webp"
     },
     {
       "id": "Desc_Crystal_mk3_C",
@@ -427,7 +427,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Crystal_mk3_C.webp"
+      "icon": "/assets/icons/items/Desc_Crystal_mk3_C.webp"
     },
     {
       "id": "Desc_DarkEnergy_C",
@@ -439,7 +439,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#1a0a2a",
-      "icon": "/public/assets/icons/items/Desc_DarkEnergy_C.webp"
+      "icon": "/assets/icons/items/Desc_DarkEnergy_C.webp"
     },
     {
       "id": "Desc_DarkMatter_C",
@@ -451,7 +451,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_DarkMatter_C.webp"
+      "icon": "/assets/icons/items/Desc_DarkMatter_C.webp"
     },
     {
       "id": "Desc_Diamond_C",
@@ -463,7 +463,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Diamond_C.webp"
+      "icon": "/assets/icons/items/Desc_Diamond_C.webp"
     },
     {
       "id": "Desc_DissolvedSilica_C",
@@ -475,7 +475,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#38bdf8",
-      "icon": "/public/assets/icons/items/Desc_DissolvedSilica_C.webp"
+      "icon": "/assets/icons/items/Desc_DissolvedSilica_C.webp"
     },
     {
       "id": "Desc_ElectromagneticControlRod_C",
@@ -487,7 +487,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#7a3a8a",
-      "icon": "/public/assets/icons/items/Desc_ElectromagneticControlRod_C.webp"
+      "icon": "/assets/icons/items/Desc_ElectromagneticControlRod_C.webp"
     },
     {
       "id": "Desc_Fabric_C",
@@ -499,7 +499,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#d4c8a8",
-      "icon": "/public/assets/icons/items/Desc_Fabric_C.webp"
+      "icon": "/assets/icons/items/Desc_Fabric_C.webp"
     },
     {
       "id": "Desc_FicsiteIngot_C",
@@ -511,7 +511,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_FicsiteIngot_C.webp"
+      "icon": "/assets/icons/items/Desc_FicsiteIngot_C.webp"
     },
     {
       "id": "Desc_FicsiteMesh_C",
@@ -523,7 +523,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_FicsiteMesh_C.webp"
+      "icon": "/assets/icons/items/Desc_FicsiteMesh_C.webp"
     },
     {
       "id": "Desc_FicsoniumFuelRod_C",
@@ -535,7 +535,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_FicsoniumFuelRod_C.webp",
+      "icon": "/assets/icons/items/Desc_FicsoniumFuelRod_C.webp",
       "energyValue": 150000
     },
     {
@@ -548,7 +548,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Ficsonium_C.webp"
+      "icon": "/assets/icons/items/Desc_Ficsonium_C.webp"
     },
     {
       "id": "Desc_Filter_C",
@@ -560,7 +560,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#6a8a5a",
-      "icon": "/public/assets/icons/items/Desc_Filter_C.webp"
+      "icon": "/assets/icons/items/Desc_Filter_C.webp"
     },
     {
       "id": "Desc_Fireworks_Projectile_01_C",
@@ -572,7 +572,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Fireworks_Projectile_01_C.webp"
+      "icon": "/assets/icons/items/Desc_Fireworks_Projectile_01_C.webp"
     },
     {
       "id": "Desc_Fireworks_Projectile_02_C",
@@ -584,7 +584,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Fireworks_Projectile_02_C.webp"
+      "icon": "/assets/icons/items/Desc_Fireworks_Projectile_02_C.webp"
     },
     {
       "id": "Desc_Fireworks_Projectile_03_C",
@@ -596,7 +596,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Fireworks_Projectile_03_C.webp"
+      "icon": "/assets/icons/items/Desc_Fireworks_Projectile_03_C.webp"
     },
     {
       "id": "Desc_FluidCanister_C",
@@ -608,7 +608,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#8a8a8a",
-      "icon": "/public/assets/icons/items/Desc_FluidCanister_C.webp"
+      "icon": "/assets/icons/items/Desc_FluidCanister_C.webp"
     },
     {
       "id": "Desc_Fuel_C",
@@ -620,7 +620,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#d48a3a",
-      "icon": "/public/assets/icons/items/Desc_Fuel_C.webp",
+      "icon": "/assets/icons/items/Desc_Fuel_C.webp",
       "energyValue": 750
     },
     {
@@ -633,7 +633,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#8a8a8a",
-      "icon": "/public/assets/icons/items/Desc_GasTank_C.webp"
+      "icon": "/assets/icons/items/Desc_GasTank_C.webp"
     },
     {
       "id": "Desc_GenericBiomass_C",
@@ -645,7 +645,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#5a8a3a",
-      "icon": "/public/assets/icons/items/Desc_GenericBiomass_C.webp",
+      "icon": "/assets/icons/items/Desc_GenericBiomass_C.webp",
       "energyValue": 180
     },
     {
@@ -658,7 +658,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Gift_C.webp"
+      "icon": "/assets/icons/items/Desc_Gift_C.webp"
     },
     {
       "id": "Desc_GoldIngot_C",
@@ -670,7 +670,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#e8b84b",
-      "icon": "/public/assets/icons/items/Desc_GoldIngot_C.webp"
+      "icon": "/assets/icons/items/Desc_GoldIngot_C.webp"
     },
     {
       "id": "Desc_GunpowderMK2_C",
@@ -682,7 +682,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#4a4a3a",
-      "icon": "/public/assets/icons/items/Desc_GunpowderMK2_C.webp"
+      "icon": "/assets/icons/items/Desc_GunpowderMK2_C.webp"
     },
     {
       "id": "Desc_Gunpowder_C",
@@ -694,7 +694,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#2a2a2a",
-      "icon": "/public/assets/icons/items/Desc_Gunpowder_C.webp"
+      "icon": "/assets/icons/items/Desc_Gunpowder_C.webp"
     },
     {
       "id": "Desc_HatcherParts_C",
@@ -706,7 +706,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_HatcherParts_C.webp"
+      "icon": "/assets/icons/items/Desc_HatcherParts_C.webp"
     },
     {
       "id": "Desc_HazmatFilter_C",
@@ -718,7 +718,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#8a5a8a",
-      "icon": "/public/assets/icons/items/Desc_HazmatFilter_C.webp"
+      "icon": "/assets/icons/items/Desc_HazmatFilter_C.webp"
     },
     {
       "id": "Desc_HeavyOilResidue_C",
@@ -730,7 +730,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#3a2a1a",
-      "icon": "/public/assets/icons/items/Desc_HeavyOilResidue_C.webp",
+      "icon": "/assets/icons/items/Desc_HeavyOilResidue_C.webp",
       "energyValue": 0.4
     },
     {
@@ -743,7 +743,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#8a8a3a",
-      "icon": "/public/assets/icons/items/Desc_HighSpeedConnector_C.webp"
+      "icon": "/assets/icons/items/Desc_HighSpeedConnector_C.webp"
     },
     {
       "id": "Desc_HighSpeedWire_C",
@@ -755,7 +755,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#e8d44b",
-      "icon": "/public/assets/icons/items/Desc_HighSpeedWire_C.webp"
+      "icon": "/assets/icons/items/Desc_HighSpeedWire_C.webp"
     },
     {
       "id": "Desc_HogParts_C",
@@ -767,7 +767,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_HogParts_C.webp"
+      "icon": "/assets/icons/items/Desc_HogParts_C.webp"
     },
     {
       "id": "Desc_IonizedFuel_C",
@@ -779,7 +779,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#38bdf8",
-      "icon": "/public/assets/icons/items/Desc_IonizedFuel_C.webp",
+      "icon": "/assets/icons/items/Desc_IonizedFuel_C.webp",
       "energyValue": 5
     },
     {
@@ -792,7 +792,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#b8b8b8",
-      "icon": "/public/assets/icons/items/Desc_IronIngot_C.webp"
+      "icon": "/assets/icons/items/Desc_IronIngot_C.webp"
     },
     {
       "id": "Desc_IronPlateReinforced_C",
@@ -804,7 +804,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#9a9a9a",
-      "icon": "/public/assets/icons/items/Desc_IronPlateReinforced_C.webp"
+      "icon": "/assets/icons/items/Desc_IronPlateReinforced_C.webp"
     },
     {
       "id": "Desc_IronPlate_C",
@@ -816,7 +816,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#b8b8b8",
-      "icon": "/public/assets/icons/items/Desc_IronPlate_C.webp"
+      "icon": "/assets/icons/items/Desc_IronPlate_C.webp"
     },
     {
       "id": "Desc_IronRod_C",
@@ -828,7 +828,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#b8b8b8",
-      "icon": "/public/assets/icons/items/Desc_IronRod_C.webp"
+      "icon": "/assets/icons/items/Desc_IronRod_C.webp"
     },
     {
       "id": "Desc_IronScrew_C",
@@ -840,7 +840,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#a8a8a8",
-      "icon": "/public/assets/icons/items/Desc_IronScrew_C.webp"
+      "icon": "/assets/icons/items/Desc_IronScrew_C.webp"
     },
     {
       "id": "Desc_Leaves_C",
@@ -852,7 +852,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#4a7a2a",
-      "icon": "/public/assets/icons/items/Desc_Leaves_C.webp",
+      "icon": "/assets/icons/items/Desc_Leaves_C.webp",
       "energyValue": 15
     },
     {
@@ -865,7 +865,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#8ad43a",
-      "icon": "/public/assets/icons/items/Desc_LiquidBiofuel_C.webp",
+      "icon": "/assets/icons/items/Desc_LiquidBiofuel_C.webp",
       "energyValue": 0.75
     },
     {
@@ -878,7 +878,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#d48a3a",
-      "icon": "/public/assets/icons/items/Desc_LiquidFuel_C.webp",
+      "icon": "/assets/icons/items/Desc_LiquidFuel_C.webp",
       "energyValue": 0.75
     },
     {
@@ -891,7 +891,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#4a3a5a",
-      "icon": "/public/assets/icons/items/Desc_LiquidOil_C.webp",
+      "icon": "/assets/icons/items/Desc_LiquidOil_C.webp",
       "energyValue": 0.32
     },
     {
@@ -904,7 +904,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#d43a3a",
-      "icon": "/public/assets/icons/items/Desc_LiquidTurboFuel_C.webp",
+      "icon": "/assets/icons/items/Desc_LiquidTurboFuel_C.webp",
       "energyValue": 2
     },
     {
@@ -917,7 +917,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#5a4a7b",
-      "icon": "/public/assets/icons/items/Desc_ModularFrameFused_C.webp"
+      "icon": "/assets/icons/items/Desc_ModularFrameFused_C.webp"
     },
     {
       "id": "Desc_ModularFrameHeavy_C",
@@ -929,7 +929,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#5a6b88",
-      "icon": "/public/assets/icons/items/Desc_ModularFrameHeavy_C.webp"
+      "icon": "/assets/icons/items/Desc_ModularFrameHeavy_C.webp"
     },
     {
       "id": "Desc_ModularFrameLightweight_C",
@@ -941,7 +941,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#8a3a5a",
-      "icon": "/public/assets/icons/items/Desc_ModularFrameLightweight_C.webp"
+      "icon": "/assets/icons/items/Desc_ModularFrameLightweight_C.webp"
     },
     {
       "id": "Desc_ModularFrame_C",
@@ -953,7 +953,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#6a7b98",
-      "icon": "/public/assets/icons/items/Desc_ModularFrame_C.webp"
+      "icon": "/assets/icons/items/Desc_ModularFrame_C.webp"
     },
     {
       "id": "Desc_MotorLightweight_C",
@@ -965,7 +965,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_MotorLightweight_C.webp"
+      "icon": "/assets/icons/items/Desc_MotorLightweight_C.webp"
     },
     {
       "id": "Desc_Motor_C",
@@ -977,7 +977,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#7a5a3a",
-      "icon": "/public/assets/icons/items/Desc_Motor_C.webp"
+      "icon": "/assets/icons/items/Desc_Motor_C.webp"
     },
     {
       "id": "Desc_Mycelia_C",
@@ -989,7 +989,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#8a6a9a",
-      "icon": "/public/assets/icons/items/Desc_Mycelia_C.webp",
+      "icon": "/assets/icons/items/Desc_Mycelia_C.webp",
       "energyValue": 20
     },
     {
@@ -1002,7 +1002,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#e88a4b",
-      "icon": "/public/assets/icons/items/Desc_NitricAcid_C.webp"
+      "icon": "/assets/icons/items/Desc_NitricAcid_C.webp"
     },
     {
       "id": "Desc_NitrogenGas_C",
@@ -1014,7 +1014,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#8ad4d4",
-      "icon": "/public/assets/icons/items/Desc_NitrogenGas_C.webp"
+      "icon": "/assets/icons/items/Desc_NitrogenGas_C.webp"
     },
     {
       "id": "Desc_NobeliskCluster_C",
@@ -1026,7 +1026,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_NobeliskCluster_C.webp"
+      "icon": "/assets/icons/items/Desc_NobeliskCluster_C.webp"
     },
     {
       "id": "Desc_NobeliskExplosive_C",
@@ -1038,7 +1038,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_NobeliskExplosive_C.webp"
+      "icon": "/assets/icons/items/Desc_NobeliskExplosive_C.webp"
     },
     {
       "id": "Desc_NobeliskGas_C",
@@ -1050,7 +1050,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_NobeliskGas_C.webp"
+      "icon": "/assets/icons/items/Desc_NobeliskGas_C.webp"
     },
     {
       "id": "Desc_NobeliskNuke_C",
@@ -1062,7 +1062,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_NobeliskNuke_C.webp"
+      "icon": "/assets/icons/items/Desc_NobeliskNuke_C.webp"
     },
     {
       "id": "Desc_NobeliskShockwave_C",
@@ -1074,7 +1074,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_NobeliskShockwave_C.webp"
+      "icon": "/assets/icons/items/Desc_NobeliskShockwave_C.webp"
     },
     {
       "id": "Desc_NonFissibleUranium_C",
@@ -1086,7 +1086,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#6a9a7a",
-      "icon": "/public/assets/icons/items/Desc_NonFissibleUranium_C.webp"
+      "icon": "/assets/icons/items/Desc_NonFissibleUranium_C.webp"
     },
     {
       "id": "Desc_NuclearFuelRod_C",
@@ -1098,7 +1098,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#2aa84a",
-      "icon": "/public/assets/icons/items/Desc_NuclearFuelRod_C.webp",
+      "icon": "/assets/icons/items/Desc_NuclearFuelRod_C.webp",
       "energyValue": 750000
     },
     {
@@ -1111,7 +1111,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#8a9a4a",
-      "icon": "/public/assets/icons/items/Desc_NuclearWaste_C.webp"
+      "icon": "/assets/icons/items/Desc_NuclearWaste_C.webp"
     },
     {
       "id": "Desc_OreBauxite_C",
@@ -1123,7 +1123,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#d48a8a",
-      "icon": "/public/assets/icons/items/Desc_OreBauxite_C.webp"
+      "icon": "/assets/icons/items/Desc_OreBauxite_C.webp"
     },
     {
       "id": "Desc_OreCopper_C",
@@ -1135,7 +1135,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#e07b39",
-      "icon": "/public/assets/icons/items/Desc_OreCopper_C.webp"
+      "icon": "/assets/icons/items/Desc_OreCopper_C.webp"
     },
     {
       "id": "Desc_OreGold_C",
@@ -1147,7 +1147,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#e8b84b",
-      "icon": "/public/assets/icons/items/Desc_OreGold_C.webp"
+      "icon": "/assets/icons/items/Desc_OreGold_C.webp"
     },
     {
       "id": "Desc_OreIron_C",
@@ -1159,7 +1159,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#a08c7d",
-      "icon": "/public/assets/icons/items/Desc_OreIron_C.webp"
+      "icon": "/assets/icons/items/Desc_OreIron_C.webp"
     },
     {
       "id": "Desc_OreUranium_C",
@@ -1171,7 +1171,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#4ae87a",
-      "icon": "/public/assets/icons/items/Desc_OreUranium_C.webp"
+      "icon": "/assets/icons/items/Desc_OreUranium_C.webp"
     },
     {
       "id": "Desc_PackagedAlumina_C",
@@ -1183,7 +1183,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#d4a5b8",
-      "icon": "/public/assets/icons/items/Desc_PackagedAlumina_C.webp"
+      "icon": "/assets/icons/items/Desc_PackagedAlumina_C.webp"
     },
     {
       "id": "Desc_PackagedBiofuel_C",
@@ -1195,7 +1195,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#8ad43a",
-      "icon": "/public/assets/icons/items/Desc_PackagedBiofuel_C.webp",
+      "icon": "/assets/icons/items/Desc_PackagedBiofuel_C.webp",
       "energyValue": 750
     },
     {
@@ -1208,7 +1208,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_PackagedIonizedFuel_C.webp",
+      "icon": "/assets/icons/items/Desc_PackagedIonizedFuel_C.webp",
       "energyValue": 10000
     },
     {
@@ -1221,7 +1221,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#e88a4b",
-      "icon": "/public/assets/icons/items/Desc_PackagedNitricAcid_C.webp"
+      "icon": "/assets/icons/items/Desc_PackagedNitricAcid_C.webp"
     },
     {
       "id": "Desc_PackagedNitrogenGas_C",
@@ -1233,7 +1233,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#8ad4d4",
-      "icon": "/public/assets/icons/items/Desc_PackagedNitrogenGas_C.webp"
+      "icon": "/assets/icons/items/Desc_PackagedNitrogenGas_C.webp"
     },
     {
       "id": "Desc_PackagedOilResidue_C",
@@ -1245,7 +1245,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_PackagedOilResidue_C.webp",
+      "icon": "/assets/icons/items/Desc_PackagedOilResidue_C.webp",
       "energyValue": 400
     },
     {
@@ -1258,7 +1258,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#4a3a5a",
-      "icon": "/public/assets/icons/items/Desc_PackagedOil_C.webp",
+      "icon": "/assets/icons/items/Desc_PackagedOil_C.webp",
       "energyValue": 320
     },
     {
@@ -1271,7 +1271,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_PackagedRocketFuel_C.webp",
+      "icon": "/assets/icons/items/Desc_PackagedRocketFuel_C.webp",
       "energyValue": 7200
     },
     {
@@ -1284,7 +1284,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#e8e84b",
-      "icon": "/public/assets/icons/items/Desc_PackagedSulfuricAcid_C.webp"
+      "icon": "/assets/icons/items/Desc_PackagedSulfuricAcid_C.webp"
     },
     {
       "id": "Desc_PackagedWater_C",
@@ -1296,7 +1296,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#4b8ad4",
-      "icon": "/public/assets/icons/items/Desc_PackagedWater_C.webp"
+      "icon": "/assets/icons/items/Desc_PackagedWater_C.webp"
     },
     {
       "id": "Desc_PetroleumCoke_C",
@@ -1308,7 +1308,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#4a3a2a",
-      "icon": "/public/assets/icons/items/Desc_PetroleumCoke_C.webp",
+      "icon": "/assets/icons/items/Desc_PetroleumCoke_C.webp",
       "energyValue": 180
     },
     {
@@ -1321,7 +1321,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#e8e8e8",
-      "icon": "/public/assets/icons/items/Desc_Plastic_C.webp"
+      "icon": "/assets/icons/items/Desc_Plastic_C.webp"
     },
     {
       "id": "Desc_PlutoniumCell_C",
@@ -1333,7 +1333,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#1a8a3a",
-      "icon": "/public/assets/icons/items/Desc_PlutoniumCell_C.webp"
+      "icon": "/assets/icons/items/Desc_PlutoniumCell_C.webp"
     },
     {
       "id": "Desc_PlutoniumFuelRod_C",
@@ -1345,7 +1345,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#1a8a3a",
-      "icon": "/public/assets/icons/items/Desc_PlutoniumFuelRod_C.webp",
+      "icon": "/assets/icons/items/Desc_PlutoniumFuelRod_C.webp",
       "energyValue": 1500000
     },
     {
@@ -1358,7 +1358,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#1a6a2a",
-      "icon": "/public/assets/icons/items/Desc_PlutoniumPellet_C.webp"
+      "icon": "/assets/icons/items/Desc_PlutoniumPellet_C.webp"
     },
     {
       "id": "Desc_PlutoniumWaste_C",
@@ -1370,7 +1370,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_PlutoniumWaste_C.webp"
+      "icon": "/assets/icons/items/Desc_PlutoniumWaste_C.webp"
     },
     {
       "id": "Desc_PolymerResin_C",
@@ -1382,7 +1382,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#d48a5a",
-      "icon": "/public/assets/icons/items/Desc_PolymerResin_C.webp"
+      "icon": "/assets/icons/items/Desc_PolymerResin_C.webp"
     },
     {
       "id": "Desc_PressureConversionCube_C",
@@ -1394,7 +1394,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_PressureConversionCube_C.webp"
+      "icon": "/assets/icons/items/Desc_PressureConversionCube_C.webp"
     },
     {
       "id": "Desc_QuantumEnergy_C",
@@ -1406,7 +1406,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#38bdf8",
-      "icon": "/public/assets/icons/items/Desc_QuantumEnergy_C.webp"
+      "icon": "/assets/icons/items/Desc_QuantumEnergy_C.webp"
     },
     {
       "id": "Desc_QuantumOscillator_C",
@@ -1418,7 +1418,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#8a4ad4",
-      "icon": "/public/assets/icons/items/Desc_QuantumOscillator_C.webp"
+      "icon": "/assets/icons/items/Desc_QuantumOscillator_C.webp"
     },
     {
       "id": "Desc_QuartzCrystal_C",
@@ -1430,7 +1430,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#d4a5d4",
-      "icon": "/public/assets/icons/items/Desc_QuartzCrystal_C.webp"
+      "icon": "/assets/icons/items/Desc_QuartzCrystal_C.webp"
     },
     {
       "id": "Desc_RawQuartz_C",
@@ -1442,7 +1442,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#d4a5d4",
-      "icon": "/public/assets/icons/items/Desc_RawQuartz_C.webp"
+      "icon": "/assets/icons/items/Desc_RawQuartz_C.webp"
     },
     {
       "id": "Desc_Rebar_Explosive_C",
@@ -1454,7 +1454,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Rebar_Explosive_C.webp"
+      "icon": "/assets/icons/items/Desc_Rebar_Explosive_C.webp"
     },
     {
       "id": "Desc_Rebar_Spreadshot_C",
@@ -1466,7 +1466,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Rebar_Spreadshot_C.webp"
+      "icon": "/assets/icons/items/Desc_Rebar_Spreadshot_C.webp"
     },
     {
       "id": "Desc_Rebar_Stunshot_C",
@@ -1478,7 +1478,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Rebar_Stunshot_C.webp"
+      "icon": "/assets/icons/items/Desc_Rebar_Stunshot_C.webp"
     },
     {
       "id": "Desc_RocketFuel_C",
@@ -1490,7 +1490,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#38bdf8",
-      "icon": "/public/assets/icons/items/Desc_RocketFuel_C.webp",
+      "icon": "/assets/icons/items/Desc_RocketFuel_C.webp",
       "energyValue": 3.6
     },
     {
@@ -1503,7 +1503,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#7a8ba8",
-      "icon": "/public/assets/icons/items/Desc_Rotor_C.webp"
+      "icon": "/assets/icons/items/Desc_Rotor_C.webp"
     },
     {
       "id": "Desc_Rubber_C",
@@ -1515,7 +1515,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#2a2a2a",
-      "icon": "/public/assets/icons/items/Desc_Rubber_C.webp"
+      "icon": "/assets/icons/items/Desc_Rubber_C.webp"
     },
     {
       "id": "Desc_SAMFluctuator_C",
@@ -1527,7 +1527,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SAMFluctuator_C.webp"
+      "icon": "/assets/icons/items/Desc_SAMFluctuator_C.webp"
     },
     {
       "id": "Desc_SAMIngot_C",
@@ -1539,7 +1539,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SAMIngot_C.webp"
+      "icon": "/assets/icons/items/Desc_SAMIngot_C.webp"
     },
     {
       "id": "Desc_SAM_C",
@@ -1551,7 +1551,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#8a4bd4",
-      "icon": "/public/assets/icons/items/Desc_SAM_C.webp"
+      "icon": "/assets/icons/items/Desc_SAM_C.webp"
     },
     {
       "id": "Desc_Silica_C",
@@ -1563,7 +1563,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#e0d4b8",
-      "icon": "/public/assets/icons/items/Desc_Silica_C.webp"
+      "icon": "/assets/icons/items/Desc_Silica_C.webp"
     },
     {
       "id": "Desc_SingularityCell_C",
@@ -1575,7 +1575,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SingularityCell_C.webp"
+      "icon": "/assets/icons/items/Desc_SingularityCell_C.webp"
     },
     {
       "id": "Desc_Snow_C",
@@ -1587,7 +1587,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_Snow_C.webp"
+      "icon": "/assets/icons/items/Desc_Snow_C.webp"
     },
     {
       "id": "Desc_SnowballProjectile_C",
@@ -1599,7 +1599,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SnowballProjectile_C.webp"
+      "icon": "/assets/icons/items/Desc_SnowballProjectile_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_10_C",
@@ -1611,7 +1611,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_10_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_10_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_11_C",
@@ -1623,7 +1623,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_11_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_11_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_12_C",
@@ -1635,7 +1635,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_12_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_12_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_1_C",
@@ -1647,7 +1647,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#4a7b6b",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_1_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_1_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_2_C",
@@ -1659,7 +1659,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#6b5a7b",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_2_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_2_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_3_C",
@@ -1671,7 +1671,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#b85a3a",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_3_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_3_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_4_C",
@@ -1683,7 +1683,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_4_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_4_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_5_C",
@@ -1695,7 +1695,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_5_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_5_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_6_C",
@@ -1707,7 +1707,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_6_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_6_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_7_C",
@@ -1719,7 +1719,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_7_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_7_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_8_C",
@@ -1731,7 +1731,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_8_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_8_C.webp"
     },
     {
       "id": "Desc_SpaceElevatorPart_9_C",
@@ -1743,7 +1743,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#8ae87a",
-      "icon": "/public/assets/icons/items/Desc_SpaceElevatorPart_9_C.webp"
+      "icon": "/assets/icons/items/Desc_SpaceElevatorPart_9_C.webp"
     },
     {
       "id": "Desc_SpikedRebar_C",
@@ -1755,7 +1755,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SpikedRebar_C.webp"
+      "icon": "/assets/icons/items/Desc_SpikedRebar_C.webp"
     },
     {
       "id": "Desc_SpitterParts_C",
@@ -1767,7 +1767,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SpitterParts_C.webp"
+      "icon": "/assets/icons/items/Desc_SpitterParts_C.webp"
     },
     {
       "id": "Desc_Stator_C",
@@ -1779,7 +1779,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#8a7a5a",
-      "icon": "/public/assets/icons/items/Desc_Stator_C.webp"
+      "icon": "/assets/icons/items/Desc_Stator_C.webp"
     },
     {
       "id": "Desc_SteelIngot_C",
@@ -1791,7 +1791,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#8a9bb8",
-      "icon": "/public/assets/icons/items/Desc_SteelIngot_C.webp"
+      "icon": "/assets/icons/items/Desc_SteelIngot_C.webp"
     },
     {
       "id": "Desc_SteelPipe_C",
@@ -1803,7 +1803,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#8a9bb8",
-      "icon": "/public/assets/icons/items/Desc_SteelPipe_C.webp"
+      "icon": "/assets/icons/items/Desc_SteelPipe_C.webp"
     },
     {
       "id": "Desc_SteelPlateReinforced_C",
@@ -1815,7 +1815,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_SteelPlateReinforced_C.webp"
+      "icon": "/assets/icons/items/Desc_SteelPlateReinforced_C.webp"
     },
     {
       "id": "Desc_SteelPlate_C",
@@ -1827,7 +1827,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#8a9bb8",
-      "icon": "/public/assets/icons/items/Desc_SteelPlate_C.webp"
+      "icon": "/assets/icons/items/Desc_SteelPlate_C.webp"
     },
     {
       "id": "Desc_StingerParts_C",
@@ -1839,7 +1839,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_StingerParts_C.webp"
+      "icon": "/assets/icons/items/Desc_StingerParts_C.webp"
     },
     {
       "id": "Desc_Stone_C",
@@ -1851,7 +1851,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#c2b8a3",
-      "icon": "/public/assets/icons/items/Desc_Stone_C.webp"
+      "icon": "/assets/icons/items/Desc_Stone_C.webp"
     },
     {
       "id": "Desc_Sulfur_C",
@@ -1863,7 +1863,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#e8e84b",
-      "icon": "/public/assets/icons/items/Desc_Sulfur_C.webp"
+      "icon": "/assets/icons/items/Desc_Sulfur_C.webp"
     },
     {
       "id": "Desc_SulfuricAcid_C",
@@ -1875,7 +1875,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#e8e84b",
-      "icon": "/public/assets/icons/items/Desc_SulfuricAcid_C.webp"
+      "icon": "/assets/icons/items/Desc_SulfuricAcid_C.webp"
     },
     {
       "id": "Desc_TemporalProcessor_C",
@@ -1887,7 +1887,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_TemporalProcessor_C.webp"
+      "icon": "/assets/icons/items/Desc_TemporalProcessor_C.webp"
     },
     {
       "id": "Desc_TimeCrystal_C",
@@ -1899,7 +1899,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_TimeCrystal_C.webp"
+      "icon": "/assets/icons/items/Desc_TimeCrystal_C.webp"
     },
     {
       "id": "Desc_TurboFuel_C",
@@ -1911,7 +1911,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#d43a3a",
-      "icon": "/public/assets/icons/items/Desc_TurboFuel_C.webp",
+      "icon": "/assets/icons/items/Desc_TurboFuel_C.webp",
       "energyValue": 2000
     },
     {
@@ -1924,7 +1924,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#3ad46a",
-      "icon": "/public/assets/icons/items/Desc_UraniumCell_C.webp"
+      "icon": "/assets/icons/items/Desc_UraniumCell_C.webp"
     },
     {
       "id": "Desc_Water_C",
@@ -1936,7 +1936,7 @@
       "stackSize": 50000,
       "isFluid": true,
       "color": "#4b8ad4",
-      "icon": "/public/assets/icons/items/Desc_Water_C.webp"
+      "icon": "/assets/icons/items/Desc_Water_C.webp"
     },
     {
       "id": "Desc_Wire_C",
@@ -1948,7 +1948,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#e8b84b",
-      "icon": "/public/assets/icons/items/Desc_Wire_C.webp"
+      "icon": "/assets/icons/items/Desc_Wire_C.webp"
     },
     {
       "id": "Desc_Wood_C",
@@ -1960,7 +1960,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#7a5a3a",
-      "icon": "/public/assets/icons/items/Desc_Wood_C.webp",
+      "icon": "/assets/icons/items/Desc_Wood_C.webp",
       "energyValue": 100
     },
     {
@@ -1973,7 +1973,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_XmasBall1_C.webp"
+      "icon": "/assets/icons/items/Desc_XmasBall1_C.webp"
     },
     {
       "id": "Desc_XmasBall2_C",
@@ -1985,7 +1985,7 @@
       "stackSize": 200,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_XmasBall2_C.webp"
+      "icon": "/assets/icons/items/Desc_XmasBall2_C.webp"
     },
     {
       "id": "Desc_XmasBall3_C",
@@ -1997,7 +1997,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_XmasBall3_C.webp"
+      "icon": "/assets/icons/items/Desc_XmasBall3_C.webp"
     },
     {
       "id": "Desc_XmasBall4_C",
@@ -2009,7 +2009,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_XmasBall4_C.webp"
+      "icon": "/assets/icons/items/Desc_XmasBall4_C.webp"
     },
     {
       "id": "Desc_XmasBallCluster_C",
@@ -2021,7 +2021,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_XmasBallCluster_C.webp"
+      "icon": "/assets/icons/items/Desc_XmasBallCluster_C.webp"
     },
     {
       "id": "Desc_XmasBow_C",
@@ -2033,7 +2033,7 @@
       "stackSize": 100,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_XmasBow_C.webp"
+      "icon": "/assets/icons/items/Desc_XmasBow_C.webp"
     },
     {
       "id": "Desc_XmasBranch_C",
@@ -2045,7 +2045,7 @@
       "stackSize": 500,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_XmasBranch_C.webp"
+      "icon": "/assets/icons/items/Desc_XmasBranch_C.webp"
     },
     {
       "id": "Desc_XmasStar_C",
@@ -2057,7 +2057,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_XmasStar_C.webp"
+      "icon": "/assets/icons/items/Desc_XmasStar_C.webp"
     },
     {
       "id": "Desc_XmasWreath_C",
@@ -2069,7 +2069,7 @@
       "stackSize": 50,
       "isFluid": false,
       "color": "#ff9f43",
-      "icon": "/public/assets/icons/items/Desc_XmasWreath_C.webp"
+      "icon": "/assets/icons/items/Desc_XmasWreath_C.webp"
     }
   ],
   "recipes": [
@@ -10562,7 +10562,7 @@
       "nameFr": "Assembleuse",
       "power": 15,
       "craftSpeed": 1,
-      "icon": "/public/assets/icons/buildings/Build_AssemblerMk1_C.webp"
+      "icon": "/assets/icons/buildings/Build_AssemblerMk1_C.webp"
     },
     {
       "id": "Build_Blender_C",
@@ -10571,7 +10571,7 @@
       "nameFr": "Mélangeur",
       "power": 75,
       "craftSpeed": 1,
-      "icon": "/public/assets/icons/buildings/Build_Blender_C.webp"
+      "icon": "/assets/icons/buildings/Build_Blender_C.webp"
     },
     {
       "id": "Build_ConstructorMk1_C",
@@ -10580,7 +10580,7 @@
       "nameFr": "Constructeur",
       "power": 4,
       "craftSpeed": 1,
-      "icon": "/public/assets/icons/buildings/Build_ConstructorMk1_C.webp"
+      "icon": "/assets/icons/buildings/Build_ConstructorMk1_C.webp"
     },
     {
       "id": "Build_Converter_C",
@@ -10592,7 +10592,7 @@
       "variablePower": true,
       "powerMin": 100,
       "powerMax": 400,
-      "icon": "/public/assets/icons/buildings/Build_Converter_C.webp"
+      "icon": "/assets/icons/buildings/Build_Converter_C.webp"
     },
     {
       "id": "Build_FoundryMk1_C",
@@ -10601,7 +10601,7 @@
       "nameFr": "Fonderie avancée",
       "power": 16,
       "craftSpeed": 1,
-      "icon": "/public/assets/icons/buildings/Build_FoundryMk1_C.webp"
+      "icon": "/assets/icons/buildings/Build_FoundryMk1_C.webp"
     },
     {
       "id": "Build_HadronCollider_C",
@@ -10613,7 +10613,7 @@
       "variablePower": true,
       "powerMin": 250,
       "powerMax": 1500,
-      "icon": "/public/assets/icons/buildings/Build_HadronCollider_C.webp"
+      "icon": "/assets/icons/buildings/Build_HadronCollider_C.webp"
     },
     {
       "id": "Build_ManufacturerMk1_C",
@@ -10622,7 +10622,7 @@
       "nameFr": "Façonneuse",
       "power": 55,
       "craftSpeed": 1,
-      "icon": "/public/assets/icons/buildings/Build_ManufacturerMk1_C.webp"
+      "icon": "/assets/icons/buildings/Build_ManufacturerMk1_C.webp"
     },
     {
       "id": "Build_OilRefinery_C",
@@ -10631,7 +10631,7 @@
       "nameFr": "Raffinerie",
       "power": 30,
       "craftSpeed": 1,
-      "icon": "/public/assets/icons/buildings/Build_OilRefinery_C.webp"
+      "icon": "/assets/icons/buildings/Build_OilRefinery_C.webp"
     },
     {
       "id": "Build_Packager_C",
@@ -10640,7 +10640,7 @@
       "nameFr": "Conditionneur",
       "power": 10,
       "craftSpeed": 1,
-      "icon": "/public/assets/icons/buildings/Build_Packager_C.webp"
+      "icon": "/assets/icons/buildings/Build_Packager_C.webp"
     },
     {
       "id": "Build_QuantumEncoder_C",
@@ -10652,7 +10652,7 @@
       "variablePower": true,
       "powerMin": 0,
       "powerMax": 2000,
-      "icon": "/public/assets/icons/buildings/Build_QuantumEncoder_C.webp"
+      "icon": "/assets/icons/buildings/Build_QuantumEncoder_C.webp"
     },
     {
       "id": "Build_SmelterMk1_C",
@@ -10661,7 +10661,7 @@
       "nameFr": "Fonderie",
       "power": 4,
       "craftSpeed": 1,
-      "icon": "/public/assets/icons/buildings/Build_SmelterMk1_C.webp"
+      "icon": "/assets/icons/buildings/Build_SmelterMk1_C.webp"
     }
   ]
 }

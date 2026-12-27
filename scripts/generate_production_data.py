@@ -152,7 +152,7 @@ def main() -> None:
     def existing_icon(class_name: str, english_name: str, kind: "items" | "buildings") -> str | None:
         candidate = project / "public" / "assets" / "icons" / kind / f"{class_name}.webp"
         if candidate.exists():
-            return "/" + candidate.relative_to(project).as_posix()
+            return "/" + candidate.relative_to(project / "public").as_posix()
         by_class, by_name = (
             (current_items_by_class, current_items_by_name)
             if kind == "items"
@@ -312,6 +312,10 @@ def main() -> None:
     for recipe in recipes:
         assert recipe["building"] in building_ids
         assert all(io["item"] in item_ids and io["amount"] > 0 for io in recipe["inputs"] + recipe["outputs"])
+    for entry in items + buildings:
+        icon = entry.get("icon")
+        if icon:
+            assert icon.startswith("/assets/") and not icon.startswith("/public/"), (entry["id"], icon)
 
     plastic = next((recipe for recipe in recipes if recipe["id"] == "Recipe_Plastic_C"), None)
     if plastic:

@@ -15,6 +15,9 @@ const approx = (actual, expected, label, tolerance = 1e-5) => {
 try {
   const { ProductionCalculator } = await server.ssrLoadModule('/src/lib/production/solver.ts')
   const data = JSON.parse(readFileSync(new URL('../src/data/production-data.json', import.meta.url), 'utf8'))
+  for (const entry of [...data.items, ...data.buildings]) {
+    if (entry.icon) assert.ok(entry.icon.startsWith('/assets/'), `Invalid public asset path for ${entry.id}: ${entry.icon}`)
+  }
   const calculator = new ProductionCalculator(data)
   const recipeNode = (graph, recipeId) => graph.nodes.find((node) => node.kind === 'recipe' && node.recipeId === recipeId)
   const external = (graph, item) => graph.externalInputs.find((input) => input.item === item)
