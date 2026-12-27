@@ -8,7 +8,7 @@
 Il existe actuellement **trois niveaux de données distincts** :
 
 1. **Dataset des pages initiales**, dans `items.json`, `recipes.json` et `buildings.json` : **122 items, 157 recettes et 55 bâtiments**. Il alimente les onglets Items, Recettes, Bâtiments et les statistiques associées.
-2. **Dataset du calculateur**, dans `production-data.json` : **168 items, 290 recettes dont 113 alternatives et 11 bâtiments**. Il est généré par `scripts/generate_production_data.py` depuis les Docs officielles 1.2.5.3 et alimente uniquement `#production`.
+2. **Dataset du calculateur**, dans `production-data.json` : **169 items, 290 recettes dont 113 alternatives et 11 bâtiments**. Il est généré par `scripts/generate_production_data.py` depuis les Docs officielles 1.2.5.3 et alimente uniquement `#production`.
 3. **Extraction Docs complète 1.2.5.3** : **872 recettes, 190 items, 546 bâtiments, 13 ressources, 546 catégories et 565 schematics**. Elle n’est pas encore fusionnée avec les pages initiales.
 
 Les assets locaux contiennent **750 icônes optimisées**. Le matching actuel relie **107/122 items** et **53/55 bâtiments** ; les autres entrées utilisent volontairement un fallback à initiales. La carte contient **608 ressources, 118 disques durs, 106 somersloops et 1 242 slugs**.
@@ -112,3 +112,11 @@ Exemples :
 - **Steel Rotor** : 5 Steel Pipe + 5 Wire → 1 Steel Rotor
 
 > Consultez le wiki pour la liste complète des alternates.
+
+## Somersloops et éclats de charge (Docs officielles 1.2.5.3)
+
+Source : propriétés des classes dans `CommunityResources/Docs` (`Desc_WAT1_C`, `Desc_CrystalShard_C`, bâtiments `Build_*`), utilisées par le calculateur via `src/lib/production/machines.ts` et les champs `somersloopSlots` / `somersloopBoost` / `powerExponent` / `boostPowerExponent` de `production-data.json`.
+
+- **Somersloop** (`Desc_WAT1_C`, FR « Somersloop ») : shard `PST_ProductionBoost`, `mExtraProductionBoost = 1.0`, 106 exemplaires dans le monde (carte : 106 marqueurs). Inséré dans les slots de production d’un bâtiment, il multiplie la **sortie** du cycle **sans augmenter les ingrédients consommés** ; puissance × `boost^2` (`mProductionBoostPowerConsumptionExponent = 2.0`), jusqu’à ×4 slots remplis. Slots par bâtiment : Constructeur et Fonderie 1 (+100 %/SOM), Assembleuse / Fonderie avancée / Raffinerie / Convertisseur 2 (+50 %), Façonneuse / Mélangeur / Accélérateur de particules / Encodeur quantique 4 (+25 %) ; Conditionneur, mineurs, extracteurs, générateurs : 0 (`mCanChangeProductionBoost=False`). Règle lue dans les Docs : `mOverrideProductionShardSlotSize=False` → défaut 1 slot / boost 1.0 (slots remplis = sortie ×2 pour tous les bâtiments amplifiables).
+- **Éclat de charge** (`Desc_CrystalShard_C`) : shard `PST_Overclock`, `mExtraPotential = 0.5` → +50 % de cadence max par éclat, 3 éclats max → 250 %. Recettes (Constructeur/Établi/Établi automatisé) : 1 électrolimace bleue (`Desc_Crystal_C`) → 1 éclat en 8 s, 1 jaune (`Desc_Crystal_mk2_C`) → 2 en 12 s, 1 violette (`Desc_Crystal_mk3_C`) → 5 en 24 s ; boutique AWESOME : 10 coupons → 10 éclats (`ResourceSink_SyntheticPowerShard_C`) ; recette avancée Éclat de charge synthétique (Encodeur quantique, `Recipe_SyntheticPowerShard_C`).
+- **Puissance** : `base × (cadence/100)^1.321929 × boost^2` pour les bâtiments de production (`mPowerConsumptionExponent = 1.321929`, en vigueur depuis le patch 0.7.0.0 ; les générateurs scalent linéairement). Référence : Constructeur 4 MW → 13,43 MW à 250 %.

@@ -127,6 +127,130 @@ try {
   approx(variableRecipe.powerMax, 400, 'Converter maximum power')
   approx(variableRecipe.powerAverage, 250, 'Converter average power')
 
+  // --- Somersloops (production boost, Docs 1.2.5.3) ---
+  // Constructor: 1 slot, +100% output per Somersloop. The boost multiplies
+  // outputs only: 60 plates/min with 1 Somersloop on the plate recipe needs
+  // 15 cycles/min (4 plates per cycle) -> 1.5 Constructors, 45 ingots/min
+  // (inputs unchanged per cycle), 1.5 Smelters, 45 ore/min.
+  graph = calculator.calculate({
+    targets: [{ item: 'Desc_IronPlate_C', rate: 60 }],
+    machineSettings: { [ironPlateRecipe]: { somersloops: 1, clock: 100 } },
+  })
+  assert.equal(graph.error, undefined)
+  const boostedPlate = recipeNode(graph, ironPlateRecipe)
+  approx(boostedPlate.buildingCount, 1.5, 'Boosted plate constructors')
+  approx(boostedPlate.outputBoost, 2, 'Plate output boost')
+  approx(boostedPlate.somersloops, 1, 'Plate somersloops')
+  approx(boostedPlate.powerAverage, 24, 'Boosted plate power (1.5 x 4 MW x 2^2)')
+  approx(recipeNode(graph, ironIngotRecipe).buildingCount, 1.5, 'Boosted ingot smelters')
+  approx(external(graph, 'Desc_OreIron_C').required, 45, 'Boosted iron ore input')
+  approx(graph.totals.somersloops, 2, 'Physical somersloops (ceil(1.5) x 1)')
+  results.somersloop = { buildings: graph.totals.buildings, ore: external(graph, 'Desc_OreIron_C').required }
+
+  // Somersloop count is clamped to the building slots (Smelter: 1 slot).
+  graph = calculator.calculate({
+    targets: [{ item: 'Desc_IronPlate_C', rate: 60 }],
+    machineSettings: { [ironIngotRecipe]: { somersloops: 5, clock: 100 } },
+  })
+  approx(recipeNode(graph, ironIngotRecipe).somersloops, 1, 'Smelter somersloops clamped to 1 slot')
+  approx(recipeNode(graph, ironIngotRecipe).outputBoost, 2, 'Smelter boost with 1 somersloop')
+
+  // --- Clock speed and overclock shards (éclats de charge) ---
+  const machines = await server.ssrLoadModule('/src/lib/production/machines.ts')
+  assert.equal(machines.shardsForClock(100, true), 0, 'No shard at 100%')
+  assert.equal(machines.shardsForClock(120, true), 1, 'One shard at 120%')
+  assert.equal(machines.shardsForClock(150, true), 1, 'One shard at 150%')
+  assert.equal(machines.shardsForClock(200, true), 2, 'Two shards at 200%')
+  assert.equal(machines.shardsForClock(250, true), 3, 'Three shards at 250%')
+  assert.equal(machines.shardsForClock(250, false), 0, 'No shard without the toggle')
+  assert.equal(machines.clampClock(250, false), 100, 'Clock capped without the toggle')
+  approx(machines.powerMultiplier(250, 1, { powerExponent: 1.321929, boostPowerExponent: 2 }), Math.pow(2.5, 1.321929), 'Clock power multiplier')
+  approx(machines.powerMultiplier(100, 2, { powerExponent: 1.321929, boostPowerExponent: 2 }), 4, 'Boost power multiplier')
+
+  // Ingot recipe at 250% with shards enabled: 90 cycles/min ->
+  // 90 x 2/60/2.5 = 1.2 Smelters, 4 MW x 2.5^1.321929 per building, 3 shards each.
+  graph = calculator.calculate({
+    targets: [{ item: 'Desc_IronPlate_C', rate: 60 }],
+    shardsEnabled: true,
+    machineSettings: { [ironIngotRecipe]: { somersloops: 0, clock: 250 } },
+  })
+  assert.equal(graph.error, undefined)
+  const clockedSmelter = recipeNode(graph, ironIngotRecipe)
+  approx(clockedSmelter.buildingCount, 1.2, 'Clocked smelters')
+  approx(clockedSmelter.clock, 250, 'Clocked smelter clock')
+  approx(clockedSmelter.shardsPerBuilding, 3, 'Shards per building at 250%')
+  approx(clockedSmelter.powerAverage, 1.2 * 4 * Math.pow(2.5, 1.321929), 'Clocked smelter power')
+  approx(graph.totals.shards, 6, 'Physical shards (ceil(1.2) x 3)')
+  results.clock = { buildings: clockedSmelter.buildingCount, shards: graph.totals.shards }
+
+  // Without the shard toggle the same settings are capped at 100%.
+  graph = calculator.calculate({
+    targets: [{ item: 'Desc_IronPlate_C', rate: 60 }],
+    shardsEnabled: false,
+    machineSettings: { [ironIngotRecipe]: { somersloops: 0, clock: 250 } },
+  })
+  approx(recipeNode(graph, ironIngotRecipe).clock, 100, 'Clock capped without shards')
+  approx(recipeNode(graph, ironIngotRecipe).buildingCount, 3, 'Unclocked smelters')
+  approx(graph.totals.shards, 0, 'No shards without toggle')
+
+  // --- Alternate recipes locking ---
+  const plasticAlternates = calculator.recipesForItem('Desc_Plastic_C', true).filter((recipe) => recipe.alternate)
+  assert.ok(plasticAlternates.length > 0, 'Plastic has alternate recipes')
+  const lockedPlastic = calculator.recipesForItem('Desc_Plastic_C', false)
+  assert.ok(lockedPlastic.length > 0, 'Locked list keeps standard recipes')
+  assert.ok(lockedPlastic.every((recipe) => !recipe.alternate), 'Locked list excludes alternates')
+  graph = calculator.calculate({
+    targets: [{ item: 'Desc_Plastic_C', rate: 20 }],
+    recipeOverrides: { Desc_Plastic_C: 'Recipe_Alternate_Plastic_1_C' },
+    alternatesUnlocked: false,
+  })
+  assert.equal(graph.error, undefined)
+  assert.notEqual(graph.selectedRecipes.Desc_Plastic_C, 'Recipe_Alternate_Plastic_1_C', 'Locked alternate override ignored')
+  assert.ok(graph.warnings.some((warning) => warning.includes('verrouillée')), 'Locked alternate warning')
+  graph = calculator.calculate({
+    targets: [{ item: 'Desc_Plastic_C', rate: 20 }],
+    recipeOverrides: { Desc_Plastic_C: 'Recipe_Alternate_Plastic_1_C' },
+    alternatesUnlocked: true,
+  })
+  assert.equal(graph.selectedRecipes.Desc_Plastic_C, 'Recipe_Alternate_Plastic_1_C', 'Unlocked alternate override applied')
+  results.alternateLock = { alternates: plasticAlternates.length, locked: lockedPlastic.length }
+
+  // --- Automatic recipe optimization ---
+  const baseGraph = calculator.calculate({ targets: [{ item: 'Desc_Plastic_C', rate: 20 }] })
+  const optimizedGraph = calculator.calculate({
+    targets: [{ item: 'Desc_Plastic_C', rate: 20 }],
+    optimizeRecipes: true,
+    optimizationCriterion: 'buildings',
+  })
+  assert.equal(optimizedGraph.error, undefined)
+  assert.ok(optimizedGraph.totals.buildings <= baseGraph.totals.buildings + 1e-6, 'Optimization never worsens the building count')
+  const manualGraph = calculator.calculate({
+    targets: [{ item: 'Desc_Plastic_C', rate: 20 }],
+    recipeOverrides: { Desc_Plastic_C: 'Recipe_Plastic_C' },
+    optimizeRecipes: true,
+  })
+  assert.equal(manualGraph.selectedRecipes.Desc_Plastic_C, 'Recipe_Plastic_C', 'Manual override wins over the optimizer')
+  const lockedOptimized = calculator.calculate({
+    targets: [{ item: 'Desc_Plastic_C', rate: 20 }],
+    optimizeRecipes: true,
+    alternatesUnlocked: false,
+  })
+  for (const recipeId of Object.values(lockedOptimized.selectedRecipes)) {
+    const recipe = data.recipes.find((entry) => entry.id === recipeId)
+    assert.equal(recipe.alternate, false, `Optimizer picked alternate ${recipeId} while locked`)
+  }
+  results.optimization = { base: baseGraph.totals.buildings, optimized: optimizedGraph.totals.buildings }
+
+  // --- Building summaries (usines à construire) ---
+  graph = calculator.calculate({ targets: [{ item: 'Desc_IronPlate_C', rate: 60 }] })
+  const summaryTotal = graph.buildingSummaries.reduce((total, entry) => total + entry.count, 0)
+  approx(summaryTotal, graph.totals.buildings, 'Building summaries sum to totals')
+  assert.ok(graph.buildingSummaries.every((entry) => entry.roundedCount >= entry.count - 1e-6), 'Rounded counts cover exact counts')
+  const constructorSummary = graph.buildingSummaries.find((entry) => entry.buildingId === 'Build_ConstructorMk1_C')
+  approx(constructorSummary.count, 3, 'Constructor summary count')
+  assert.equal(constructorSummary.roundedCount, 3, 'Constructor summary rounded count')
+  results.buildingSummaries = graph.buildingSummaries.map((entry) => ({ building: entry.buildingId, count: entry.count }))
+
   console.log(JSON.stringify({ status: 'OK', results }, null, 2))
 } finally {
   await server.close()

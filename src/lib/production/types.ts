@@ -28,6 +28,14 @@ export interface ProductionBuilding {
   variablePower?: boolean
   powerMin?: number
   powerMax?: number
+  /** Somersloop (production boost) slots, from Docs mProductionShardSlotSize. */
+  somersloopSlots?: number
+  /** Output boost added by each Somersloop (item boost x building multiplier). */
+  somersloopBoost?: number
+  /** Power draw exponent for the clock speed (Docs mPowerConsumptionExponent). */
+  powerExponent?: number
+  /** Power draw exponent for the production boost (Docs mProductionBoostPowerConsumptionExponent). */
+  boostPowerExponent?: number
 }
 
 export interface ProductionRecipe {
@@ -75,12 +83,29 @@ export interface OutputTarget {
   rate: number
 }
 
+export type OptimizationCriterion = 'buildings' | 'power'
+
+/** Per-recipe machine settings: Somersloops inserted and clock speed (%). */
+export interface NodeMachineSettings {
+  somersloops: number
+  clock: number
+}
+
 export interface ProductionOptions {
   targets: OutputTarget[]
   recipeOverrides?: Record<string, string>
   externalOverrides?: Record<string, boolean>
   mode?: ProductionMode
   inputSupplies?: Record<string, number>
+  /** When false, alternate (MAM) recipes are locked out of selection. */
+  alternatesUnlocked?: boolean
+  /** When true, the solver searches the best recipe per item. */
+  optimizeRecipes?: boolean
+  optimizationCriterion?: OptimizationCriterion
+  /** When false, clock speed is capped at 100% (no overclock shards). */
+  shardsEnabled?: boolean
+  /** Machine settings keyed by recipe id. */
+  machineSettings?: Record<string, NodeMachineSettings>
 }
 
 export interface RecipeProductionNode {
@@ -93,6 +118,14 @@ export interface RecipeProductionNode {
   powerAverage: number
   powerMin: number
   powerMax: number
+  /** Somersloops inserted per building. */
+  somersloops: number
+  /** Clock speed (%) per building. */
+  clock: number
+  /** Output multiplier from Somersloops (1 + somersloops x per-slot boost). */
+  outputBoost: number
+  /** Overclock shards (éclats de charge) required per building. */
+  shardsPerBuilding: number
 }
 
 export type ItemNodeRole = 'input' | 'output' | 'intermediate' | 'byproduct'
@@ -136,6 +169,22 @@ export interface ExternalInput {
   balance: number
 }
 
+export interface BuildingSummary {
+  buildingId: string
+  recipeIds: string[]
+  /** Fractional equivalent at the configured clock/boost. */
+  count: number
+  /** Whole machines to construct (sum of per-recipe ceilings). */
+  roundedCount: number
+  powerAverage: number
+  powerMin: number
+  powerMax: number
+  /** Somersloops required (on rounded building counts). */
+  somersloops: number
+  /** Overclock shards required (on rounded building counts). */
+  shards: number
+}
+
 export interface ProductionGraph {
   nodes: ProductionNode[]
   edges: ProductionEdge[]
@@ -144,12 +193,15 @@ export interface ProductionGraph {
   externalInputs: ExternalInput[]
   selectedRecipes: Record<string, string>
   externalItems: string[]
+  buildingSummaries: BuildingSummary[]
   totals: {
     buildings: number
     powerAverage: number
     powerMin: number
     powerMax: number
     recipes: number
+    somersloops: number
+    shards: number
   }
   warnings: string[]
   error?: string

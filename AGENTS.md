@@ -81,7 +81,7 @@ Détails : `context/tech-stack.md` et `docs/production-calculator.md`.
 ## Données et assets du jeu
 
 - Les pages initiales contiennent **122 items, 157 recettes et 55 bâtiments**.
-- Le calculateur `#production` utilise `production-data.json` : **168 items, 290 recettes dont 113 alternatives et 11 bâtiments**, générés depuis les Docs officielles 1.2.5.3.
+- Le calculateur `#production` utilise `production-data.json` : **169 items, 290 recettes dont 113 alternatives et 11 bâtiments**, générés depuis les Docs officielles 1.2.5.3.
 - L’extraction Docs complète est plus exhaustive mais n’alimente pas encore les pages initiales.
 - Ne jamais inventer une icône, une recette ou une correspondance de classe incertaine : conserver le fallback ou signaler la limite.
 - Ne pas committer les exports bruts, archives du jeu ou outils volumineux de `%LOCALAPPDATA%\BulkaLab\`.

@@ -1,5 +1,7 @@
 import { solveLinearProgram } from './simplex'
+import { clockFactor, physicalCount, powerMultiplier, resolveMachineSettings } from './machines'
 import type {
+  BuildingSummary,
   ExternalInput,
   ItemBalance,
   ItemProductionNode,
@@ -15,9 +17,11 @@ import type {
 
 const EPS = 1e-7
 const RATE_EPS = 1e-6
+const MAX_OPTIMIZATION_EVALUATIONS = 120
+const MAX_OPTIMIZATION_PASSES = 2
 
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0)
-const clean = (value: number) => Math.abs(value) < EPS ? 0 : value
+const clean = (value: number) => (Math.abs(value) < EPS ? 0 : value)
 
 function emptyGraph(targets: OutputTarget[] = [], warnings: string[] = []): ProductionGraph {
   return {
@@ -28,11 +32,20 @@ function emptyGraph(targets: OutputTarget[] = [], warnings: string[] = []): Prod
     externalInputs: [],
     selectedRecipes: {},
     externalItems: [],
-    totals: { buildings: 0, powerAverage: 0, powerMin: 0, powerMax: 0, recipes: 0 },
+    buildingSummaries: [],
+    totals: { buildings: 0, powerAverage: 0, powerMin: 0, powerMax: 0, recipes: 0, somersloops: 0, shards: 0 },
     warnings,
     mode: 'outputs',
     scale: 1,
   }
+}
+
+interface ResolvedMachine {
+  somersloops: number
+  clock: number
+  boost: number
+  clockFactor: number
+  shardsPerBuilding: number
 }
 
 export class ProductionCalculator {
@@ -42,6 +55,7 @@ export class ProductionCalculator {
   private readonly recipesByItem = new Map<string, ProductionRecipe[]>()
   private readonly defaultRecipes = new Map<string, ProductionRecipe | undefined>()
   private readonly rawResources: Set<string>
+  private readonly optimizationCache = new Map<string, Record<string, string>>()
 
   constructor(data: ProductionData) {
     this.itemsById = new Map(data.items.map((item) => [item.id, item]))
@@ -57,17 +71,19 @@ export class ProductionCalculator {
     }
   }
 
-  recipesForItem(itemId: string): ProductionRecipe[] {
-    return [...(this.recipesByItem.get(itemId) ?? [])].sort((a, b) =>
+  recipesForItem(itemId: string, alternatesUnlocked = true): ProductionRecipe[] {
+    const recipes = [...(this.recipesByItem.get(itemId) ?? [])].sort((a, b) =>
       Number(a.alternate) - Number(b.alternate) || a.nameFr.localeCompare(b.nameFr, 'fr'),
     )
+    return alternatesUnlocked ? recipes : recipes.filter((recipe) => !recipe.alternate)
   }
 
-  defaultRecipe(itemId: string): ProductionRecipe | undefined {
-    if (this.defaultRecipes.has(itemId)) return this.defaultRecipes.get(itemId)
-    const candidates = this.recipesByItem.get(itemId) ?? []
+  defaultRecipe(itemId: string, alternatesUnlocked = true): ProductionRecipe | undefined {
+    const key = `${itemId}|${alternatesUnlocked ? 'all' : 'standard'}`
+    if (this.defaultRecipes.has(key)) return this.defaultRecipes.get(key)
+    const candidates = this.recipesForItem(itemId, alternatesUnlocked)
     const recipe = [...candidates].sort((a, b) => this.compareRecipes(a, b, itemId))[0]
-    this.defaultRecipes.set(itemId, recipe)
+    this.defaultRecipes.set(key, recipe)
     return recipe
   }
 
@@ -100,7 +116,11 @@ export class ProductionCalculator {
 
   calculate(options: ProductionOptions): ProductionGraph {
     const mode = options.mode ?? 'outputs'
-    const base = this.solveBase(options)
+    const alternatesUnlocked = options.alternatesUnlocked ?? true
+    const effective = options.optimizeRecipes
+      ? { ...options, recipeOverrides: this.optimizedOverrides(options, alternatesUnlocked) }
+      : options
+    const base = this.solveBase(effective, alternatesUnlocked)
     if (mode === 'outputs' || base.error || base.externalInputs.length === 0) {
       return { ...base, mode }
     }
@@ -129,7 +149,7 @@ export class ProductionCalculator {
     }
 
     const scaledTargets = base.targets.map((target) => ({ item: target.item, rate: target.rate * scale }))
-    const scaled = this.solveBase({ ...options, targets: scaledTargets, mode: 'outputs' })
+    const scaled = this.solveBase({ ...effective, targets: scaledTargets, mode: 'outputs' }, alternatesUnlocked)
     scaled.externalInputs = scaled.externalInputs.map((input) => {
       const supply = supplies.get(input.item) ?? input.required
       return { ...input, supply, balance: supply - input.required }
@@ -137,7 +157,94 @@ export class ProductionCalculator {
     return { ...scaled, mode, scale, referenceTargets }
   }
 
-  private solveBase(options: ProductionOptions): ProductionGraph {
+  /**
+   * Local search over recipe assignments: starting from the user's manual
+   * overrides (which always win), try every candidate recipe per internal item
+   * and keep the change when the objective (buildings or power) improves.
+   */
+  private optimizedOverrides(options: ProductionOptions, alternatesUnlocked: boolean): Record<string, string> {
+    const cacheKey = JSON.stringify({
+      targets: options.targets,
+      recipeOverrides: options.recipeOverrides ?? {},
+      externalOverrides: options.externalOverrides ?? {},
+      machineSettings: options.machineSettings ?? {},
+      alternatesUnlocked,
+      criterion: options.optimizationCriterion ?? 'buildings',
+      shardsEnabled: options.shardsEnabled ?? false,
+    })
+    const cached = this.optimizationCache.get(cacheKey)
+    if (cached) return cached
+
+    const userOverrides = options.recipeOverrides ?? {}
+    const initial = this.solveBase({ ...options, recipeOverrides: userOverrides, mode: 'outputs' }, alternatesUnlocked)
+    if (initial.error || initial.nodes.length === 0) {
+      this.rememberOptimization(cacheKey, userOverrides)
+      return userOverrides
+    }
+
+    const external = new Set(initial.externalItems)
+    const impact = new Map<string, number>()
+    for (const node of initial.nodes) {
+      if (node.kind === 'recipe') {
+        impact.set(node.primaryItem, (impact.get(node.primaryItem) ?? 0) + node.buildingCount)
+      }
+    }
+    const items = Object.keys(initial.balances)
+      .filter((item) => !external.has(item))
+      .filter((item) => !userOverrides[item])
+      .filter((item) => this.optimizationCandidates(item, alternatesUnlocked).length > 1)
+      .sort((a, b) => (impact.get(b) ?? 0) - (impact.get(a) ?? 0))
+
+    let current: Record<string, string> = { ...userOverrides }
+    let best = this.scoreGraph(initial, options)
+    let evaluations = 0
+    for (let pass = 0; pass < MAX_OPTIMIZATION_PASSES && evaluations < MAX_OPTIMIZATION_EVALUATIONS; pass += 1) {
+      let improved = false
+      for (const item of items) {
+        if (evaluations >= MAX_OPTIMIZATION_EVALUATIONS) break
+        for (const candidate of this.optimizationCandidates(item, alternatesUnlocked)) {
+          if (evaluations >= MAX_OPTIMIZATION_EVALUATIONS) break
+          const currentId = current[item] ?? this.defaultRecipe(item, alternatesUnlocked)?.id
+          if (candidate.id === currentId) continue
+          evaluations += 1
+          const trial = { ...current, [item]: candidate.id }
+          const graph = this.solveBase({ ...options, recipeOverrides: trial, mode: 'outputs' }, alternatesUnlocked)
+          if (graph.error) continue
+          const score = this.scoreGraph(graph, options)
+          if (score < best - 1e-9) {
+            best = score
+            current = trial
+            improved = true
+          }
+        }
+      }
+      if (!improved) break
+    }
+    this.rememberOptimization(cacheKey, current)
+    return current
+  }
+
+  private rememberOptimization(key: string, value: Record<string, string>): void {
+    if (this.optimizationCache.size > 64) this.optimizationCache.clear()
+    this.optimizationCache.set(key, value)
+  }
+
+  private scoreGraph(graph: ProductionGraph, options: ProductionOptions): number {
+    return (options.optimizationCriterion ?? 'buildings') === 'power'
+      ? graph.totals.powerAverage
+      : graph.totals.buildings
+  }
+
+  private optimizationCandidates(item: string, alternatesUnlocked: boolean): ProductionRecipe[] {
+    return this.recipesForItem(item, alternatesUnlocked).filter((recipe) => {
+      const id = recipe.id.toLowerCase()
+      if (id.includes('unpackage')) return false
+      if (id.includes('packaged') && !item.toLowerCase().includes('packaged')) return false
+      return recipe.outputs.some((io) => io.item === item)
+    })
+  }
+
+  private solveBase(options: ProductionOptions, alternatesUnlocked: boolean): ProductionGraph {
     const warnings: string[] = []
     const targets = this.normalizeTargets(options.targets, warnings)
     if (targets.length === 0) return emptyGraph([], warnings)
@@ -148,6 +255,8 @@ export class ProductionCalculator {
       if (isExternal) external.add(item)
       else external.delete(item)
     }
+    const shardsEnabled = options.shardsEnabled ?? false
+    const machineSettings = options.machineSettings ?? {}
 
     const selectedRecipes: Record<string, string> = {}
     const recipeOwners = new Map<string, string>()
@@ -160,12 +269,18 @@ export class ProductionCalculator {
       if (external.has(itemId)) continue
       const overridden = options.recipeOverrides?.[itemId]
       const overrideRecipe = overridden ? this.recipesById.get(overridden) : undefined
-      if (overridden && (!overrideRecipe || !overrideRecipe.outputs.some((io) => io.item === itemId))) {
-        warnings.push(`Recette ${overridden} invalide pour ${this.itemName(itemId)} ; recette par défaut utilisée.`)
+      const overrideLocked = Boolean(overrideRecipe?.alternate && !alternatesUnlocked)
+      const overrideValid = Boolean(
+        overrideRecipe && !overrideLocked && overrideRecipe.outputs.some((io) => io.item === itemId),
+      )
+      if (overridden && !overrideValid) {
+        warnings.push(
+          overrideLocked
+            ? `Recette alternative ${overridden} verrouillée pour ${this.itemName(itemId)} (recettes alternatives désactivées) ; recette par défaut utilisée.`
+            : `Recette ${overridden} invalide pour ${this.itemName(itemId)} ; recette par défaut utilisée.`,
+        )
       }
-      const recipe = overrideRecipe?.outputs.some((io) => io.item === itemId)
-        ? overrideRecipe
-        : this.defaultRecipe(itemId)
+      const recipe = overrideValid ? overrideRecipe : this.defaultRecipe(itemId, alternatesUnlocked)
       if (!recipe) {
         external.add(itemId)
         warnings.push(`${this.itemName(itemId)} n’a pas de recette de production : ressource externe.`)
@@ -193,6 +308,15 @@ export class ProductionCalculator {
       .map((id) => this.recipesById.get(id))
       .filter((recipe): recipe is ProductionRecipe => Boolean(recipe))
       .sort((a, b) => a.id.localeCompare(b.id))
+
+    // Per-recipe machine settings (Somersloops + clock), clamped to the building.
+    const machines = new Map<string, ResolvedMachine>()
+    for (const recipe of activeRecipes) {
+      const building = this.buildingsById.get(recipe.building)
+      const resolved = resolveMachineSettings(machineSettings[recipe.id], building, shardsEnabled)
+      machines.set(recipe.id, { ...resolved, clockFactor: clockFactor(resolved.clock) })
+    }
+
     const internalItems = new Set<string>()
     for (const target of targets) {
       if (!external.has(target.item)) internalItems.add(target.item)
@@ -213,15 +337,20 @@ export class ProductionCalculator {
     }
 
     const internalList = [...internalItems].sort()
-    const A = internalList.map((itemId) => activeRecipes.map((recipe) =>
-      sum(recipe.inputs.filter((io) => io.item === itemId).map((io) => io.amount)) -
-      sum(recipe.outputs.filter((io) => io.item === itemId).map((io) => io.amount)),
-    ))
+    // Somersloops multiply the outputs of a cycle without changing its inputs,
+    // so the boost goes on the output coefficients of the balance matrix.
+    const A = internalList.map((itemId) => activeRecipes.map((recipe) => {
+      const machine = machines.get(recipe.id) as ResolvedMachine
+      const inputs = sum(recipe.inputs.filter((io) => io.item === itemId).map((io) => io.amount))
+      const outputs = sum(recipe.outputs.filter((io) => io.item === itemId).map((io) => io.amount * machine.boost))
+      return inputs - outputs
+    }))
     const b = internalList.map((itemId) => -(targetMap.get(itemId) ?? 0))
     const c = activeRecipes.map((recipe) => {
       const building = this.buildingsById.get(recipe.building)
       const craftSpeed = building?.craftSpeed || 1
-      return -(recipe.time / 60 / craftSpeed)
+      const machine = machines.get(recipe.id) as ResolvedMachine
+      return -(recipe.time / 60 / craftSpeed / machine.clockFactor)
     })
     const solution = solveLinearProgram(A, b, c)
     const graph = emptyGraph(targets, warnings)
@@ -264,8 +393,9 @@ export class ProductionCalculator {
     activeRecipes.forEach((recipe, index) => {
       const rate = cycles[index]
       if (rate <= RATE_EPS) return
+      const machine = machines.get(recipe.id) as ResolvedMachine
       for (const input of recipe.inputs) balances[input.item].consumed += rate * input.amount
-      for (const output of recipe.outputs) balances[output.item].produced += rate * output.amount
+      for (const output of recipe.outputs) balances[output.item].produced += rate * output.amount * machine.boost
     })
 
     for (const balance of Object.values(balances)) {
@@ -286,12 +416,12 @@ export class ProductionCalculator {
       if (cyclesPerMin <= RATE_EPS) return
       const building = this.buildingsById.get(recipe.building)
       const craftSpeed = building?.craftSpeed || 1
-      const buildingCount = cyclesPerMin * recipe.time / 60 / craftSpeed
-      const powerAverage = recipe.variablePower
-        ? (recipe.powerAverage ?? 0) * buildingCount
-        : (building?.power ?? 0) * buildingCount
-      const powerMin = recipe.variablePower ? (recipe.powerMin ?? 0) * buildingCount : powerAverage
-      const powerMax = recipe.variablePower ? (recipe.powerMax ?? 0) * buildingCount : powerAverage
+      const machine = machines.get(recipe.id) as ResolvedMachine
+      const buildingCount = cyclesPerMin * recipe.time / 60 / craftSpeed / machine.clockFactor
+      const multiplier = powerMultiplier(machine.clock, machine.boost, building)
+      const basePowerAverage = recipe.variablePower ? (recipe.powerAverage ?? 0) : (building?.power ?? 0)
+      const basePowerMin = recipe.variablePower ? (recipe.powerMin ?? 0) : basePowerAverage
+      const basePowerMax = recipe.variablePower ? (recipe.powerMax ?? 0) : basePowerAverage
       const node: RecipeProductionNode = {
         id: `recipe:${recipe.id}`,
         kind: 'recipe',
@@ -299,9 +429,13 @@ export class ProductionCalculator {
         primaryItem: recipeOwners.get(recipe.id) ?? recipe.outputs[0]?.item ?? '',
         cyclesPerMin,
         buildingCount,
-        powerAverage,
-        powerMin,
-        powerMax,
+        powerAverage: basePowerAverage * multiplier * buildingCount,
+        powerMin: basePowerMin * multiplier * buildingCount,
+        powerMax: basePowerMax * multiplier * buildingCount,
+        somersloops: machine.somersloops,
+        clock: machine.clock,
+        outputBoost: machine.boost,
+        shardsPerBuilding: machine.shardsPerBuilding,
       }
       nodes.push(node)
       recipeNodes.set(recipe.id, node)
@@ -344,6 +478,7 @@ export class ProductionCalculator {
       const rate = cycles[index]
       const recipeNode = recipeNodes.get(recipe.id)
       if (rate <= RATE_EPS || !recipeNode) return
+      const machine = machines.get(recipe.id) as ResolvedMachine
       for (const input of recipe.inputs) {
         const amount = rate * input.amount
         const itemNode = itemNodes.get(input.item)
@@ -358,7 +493,7 @@ export class ProductionCalculator {
         })
       }
       for (const output of recipe.outputs) {
-        const amount = rate * output.amount
+        const amount = rate * output.amount * machine.boost
         const itemNode = itemNodes.get(output.item)
         if (amount <= RATE_EPS || !itemNode) continue
         edges.push({
@@ -372,9 +507,44 @@ export class ProductionCalculator {
       }
     })
 
+    // Aggregate the machines to construct, grouped by building type. Somersloops
+    // and overclock shards are physical items, counted on whole buildings.
+    const summaries = new Map<string, BuildingSummary>()
+    for (const node of recipeNodes.values()) {
+      const recipe = this.recipesById.get(node.recipeId)
+      const buildingId = recipe?.building ?? ''
+      const entry = summaries.get(buildingId) ?? {
+        buildingId,
+        recipeIds: [],
+        count: 0,
+        roundedCount: 0,
+        powerAverage: 0,
+        powerMin: 0,
+        powerMax: 0,
+        somersloops: 0,
+        shards: 0,
+      }
+      const physical = physicalCount(node.buildingCount)
+      entry.recipeIds.push(node.recipeId)
+      entry.count += node.buildingCount
+      entry.roundedCount += physical
+      entry.powerAverage += node.powerAverage
+      entry.powerMin += node.powerMin
+      entry.powerMax += node.powerMax
+      entry.somersloops += physical * node.somersloops
+      entry.shards += physical * node.shardsPerBuilding
+      summaries.set(buildingId, entry)
+    }
+    const buildingSummaries = [...summaries.values()].sort((a, b) => {
+      const nameA = this.buildingsById.get(a.buildingId)?.nameFr ?? a.buildingId
+      const nameB = this.buildingsById.get(b.buildingId)?.nameFr ?? b.buildingId
+      return nameA.localeCompare(nameB, 'fr')
+    })
+
     graph.nodes = nodes
     graph.edges = edges
     graph.balances = balances
+    graph.buildingSummaries = buildingSummaries
     graph.externalInputs = Object.values(balances)
       .filter((balance) => external.has(balance.itemId) && balance.externalRequired > RATE_EPS)
       .map((balance): ExternalInput => ({
@@ -390,6 +560,8 @@ export class ProductionCalculator {
       powerMin: sum([...recipeNodes.values()].map((node) => node.powerMin)),
       powerMax: sum([...recipeNodes.values()].map((node) => node.powerMax)),
       recipes: recipeNodes.size,
+      somersloops: sum(buildingSummaries.map((entry) => entry.somersloops)),
+      shards: sum(buildingSummaries.map((entry) => entry.shards)),
     }
     return graph
   }
@@ -459,12 +631,24 @@ export function scaleGraph(graph: ProductionGraph, factor: number): ProductionGr
       required: scale(input.required),
       balance: (input.supply ?? 0) - scale(input.required),
     })),
+    buildingSummaries: graph.buildingSummaries.map((entry) => ({
+      ...entry,
+      count: scale(entry.count),
+      roundedCount: scale(entry.roundedCount),
+      powerAverage: scale(entry.powerAverage),
+      powerMin: scale(entry.powerMin),
+      powerMax: scale(entry.powerMax),
+      somersloops: scale(entry.somersloops),
+      shards: scale(entry.shards),
+    })),
     totals: {
       buildings: scale(graph.totals.buildings),
       powerAverage: scale(graph.totals.powerAverage),
       powerMin: scale(graph.totals.powerMin),
       powerMax: scale(graph.totals.powerMax),
       recipes: graph.totals.recipes,
+      somersloops: scale(graph.totals.somersloops),
+      shards: scale(graph.totals.shards),
     },
     scale: graph.scale * factor,
   }

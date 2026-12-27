@@ -27,7 +27,7 @@ Créer une application web moderne et intuitive qui aide les joueurs de Satisfac
 - **Navigation** : URLs directes `#dashboard`, `#items`, `#recipes`, `#buildings`, `#production` et `#map` ;
 - **Design premium** : thème sombre, panneaux en verre, accents orange, typographies Inter / Space Grotesk / JetBrains Mono et icônes Lucide ;
 - **Pages de consultation** : dataset initial de 122 items, 157 recettes et 55 bâtiments ;
-- **Calculateur** : dataset officiel séparé de 168 items, 290 recettes dont 113 alternatives et 11 bâtiments ;
+- **Calculateur** : dataset officiel séparé de 169 items, 290 recettes dont 113 alternatives et 11 bâtiments ;
 - **Assets locaux** : 750 icônes WebP extraites du jeu, avec 107/122 items et 53/55 bâtiments du dataset initial reliés à une icône fiable ;
 - **Carte interactive** : déplacement, zoom, plein écran, recherche, couches, filtres et coordonnées monde ;
 - **Cartographie** : 608 ressources, 118 disques durs, 106 somersloops et 1 242 slugs.
@@ -40,7 +40,12 @@ Créer une application web moderne et intuitive qui aide les joueurs de Satisfac
 - mode **Sorties pilotent** pour calculer les besoins ;
 - mode **Entrées pilotent** pour mettre toute la chaîne à l’échelle selon la ressource limitante ;
 - solveur linéaire intégré sans nouvelle dépendance, mutualisation des recettes et prise en compte des sous-produits ;
-- bâtiments fractionnaires à 100 % et puissance classique ou moyenne pour les bâtiments variables.
+- bâtiments fractionnaires à 100 % et puissance classique ou moyenne pour les bâtiments variables ;
+- sauvegarde locale des productions (localStorage) et chaînage : les sorties d’une production sauvegardée alimentent les entrées d’une autre (facteur ajustable, panneau Chaîne amont) ;
+- réglage « Alternatives débloquées » (verrou 🔒 des 113 recettes MAM sinon) et optimisation auto des recettes (critère bâtiments ou puissance, overrides manuels prioritaires) ;
+- panneau Usines à construire : bâtiments exacts et arrondis, MW, Somersloops et éclats de charge par type ;
+- réglages machine par recette : Somersloops (slots/boost Docs) et cadence 1–250 % (éclats de charge requis au-delà de 100 %), puissance = base × (cadence/100)^1.321929 × boost² ;
+- panneau Choix des recettes par item et coût détaillé des éclats (électrolimaces ou coupons AWESOME).
 
 Les fallbacks à initiales sont intentionnels lorsqu’aucune icône officielle fiable n’a été identifiée. Ne pas inventer de correspondance.
 
@@ -59,11 +64,11 @@ Les fallbacks à initiales sont intentionnels lorsqu’aucune icône officielle 
 
 - [x] Chaînes avec sous-produits et sorties multiples ;
 - [x] Visualisation graphique des flux ;
-- [ ] Optimisation automatique du choix des recettes alternatives ;
-- [ ] Overclocking/underclocking dans l’interface ;
+- [x] Optimisation automatique du choix des recettes alternatives ;
+- [x] Overclocking/underclocking dans l’interface ;
 - [ ] Dimensionnement des mineurs et extracteurs ;
 - [ ] Gestion avancée de l’énergie ;
-- [ ] Sauvegarde et partage des configurations.
+- [ ] Sauvegarde et partage des configurations (sauvegarde locale faite, export/partage reste à faire).
 
 ### Phase 3 — Planification
 
@@ -98,6 +103,18 @@ L’extraction Docs complète contient 872 recettes, 190 items et 546 bâtiments
 - **Satisfactory Calculator** : https://satisfactory-calculator.com/
 
 ## Notes de session
+
+### Session 2026-12-27 (4) — Productions sauvegardées, recettes, usines, Somersloops et éclats
+
+- sauvegarde des productions dans le `localStorage` (`src/lib/production/storage.ts`) avec captures des sorties nettes et besoins externes ; chaînage « sorties comme sources » : chaque entrée externe peut être liée à une production sauvegardée (facteur × ajustable) et le panneau Chaîne amont agrège récursivement les besoins bruts ;
+- réglage persistant « Alternatives débloquées » (verrou 🔒 des alternatives sinon) + optimisation auto des recettes par recherche locale (critère bâtiments/puissance, 2 passes / 120 évaluations max, cache, overrides manuels prioritaires) ;
+- panneau Usines à construire (exact/arrondi, MW, SOM, éclats par bâtiment) et panneau Choix des recettes par item ;
+- réglages machine par recette (`machineSettings`) : Somersloops et cadence ; mécanique Docs 1.2.5.3 vérifiée : le boost Somersloop multiplie les sorties sans augmenter les ingrédients, puissance × boost² ; cadence > 100 % nécessite des éclats de charge (+50 %/éclat, 3 max) ;
+- correction de l’exposant de puissance : 1.321929 (Docs `mPowerConsumptionExponent`, patch 0.7.0.0) et non 2.321928 — skills et docs mis à jour ;
+- générateur étendu : `somersloopSlots`, `somersloopBoost`, `powerExponent`, `boostPowerExponent` par bâtiment + item Somersloop ; dataset régénéré (169 items, recettes inchangées, diff validé) ;
+- nouveaux modules `machines.ts` (règles jeu) et `storage.ts` (persistance) ; solveur étendu (boost sur les coefficients de sortie, cadence dans l’objectif, résumés bâtiments, verrouillage alternatives, optimisation auto) ;
+- tests étendus (SOM, cadence/éclats, verrou alternatives, optimisation, résumés) : `npm run test:production`, `npx tsc -b`, `npm run build` validés ; rendu SSR de la page complet validé (panneau navigateur indisponible sous Windows pour un test interactif) ; optimisation mesurée à ~55 ms sur une chaîne complexe (bâtiments 168,8 → 45,2) ;
+- limites documentées : boost appliqué à toutes les sorties de la recette, optimisation locale non globale, pas d’export/import des sauvegardes, générateurs non modélisés.
 
 ### Session 2026-12-27 (3) — Déploiement GitHub Pages
 

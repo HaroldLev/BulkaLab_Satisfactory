@@ -10,7 +10,7 @@ Aide-mémoire pour **Satisfactory**. Les tableaux historiques ci-dessous ciblent
 ## Sources BulkaLab à consulter en premier
 
 - **Pages initiales** : `items.json`, `recipes.json` et `buildings.json` contiennent 122 items, 157 recettes et 55 bâtiments.
-- **Calculateur `#production`** : `production-data.json` contient 168 items, 290 recettes dont 113 alternatives et 11 bâtiments, générés depuis les Docs officielles 1.2.5.3. C’est la source à utiliser pour les calculs de production.
+- **Calculateur `#production`** : `production-data.json` contient 169 items, 290 recettes dont 113 alternatives et 11 bâtiments, générés depuis les Docs officielles 1.2.5.3. C’est la source à utiliser pour les calculs de production.
 - **Extraction Docs complète** : 872 recettes, 190 items et 546 bâtiments, pas encore fusionnée avec les pages initiales. Ne pas confondre ces trois niveaux.
 - **Assets** : 750 icônes WebP ; matching de 107/122 items et 53/55 bâtiments des pages initiales. Conserver le fallback à initiales lorsqu’aucune correspondance officielle fiable n’existe.
 - **Carte** : `src/data/map-data.json` contient 608 ressources, 118 disques durs, 106 somersloops et 1 242 slugs.
@@ -80,12 +80,17 @@ Toujours vérifier la version du jeu et la source avant de donner une valeur com
 | Pourcentage | Multiplicateur vitesse | Multiplicateur énergie |
 |-------------|------------------------|------------------------|
 | 100% | 1.0x | 1.0x |
-| 50% | 0.5x | 0.25x (underclock) |
-| 150% | 1.5x | 3.375x |
-| 200% | 2.0x | 8.0x |
-| 250% | 2.5x | 15.625x |
+| 50% | 0.5x | 0.40x (underclock) |
+| 150% | 1.5x | 1.71x |
+| 200% | 2.0x | 2.50x |
+| 250% | 2.5x | 3.36x |
 
-> Formule : `énergie = base * (clock/100)^2.32` (approximatif, variable selon bâtiment)
+> Formule Docs 1.2.5.3 : `énergie = base * (clock/100)^1.321929` pour les bâtiments de production (exposant `mPowerConsumptionExponent`, en vigueur depuis le patch 0.7.0.0). Au-delà de 100 %, des éclats de charge sont requis (+50 % de cadence max par éclat, 3 max → 250 %).
+
+### Somersloops et éclats de charge (Docs 1.2.5.3)
+
+- **Somersloop** (`Desc_WAT1_C`) : artefact extraterrestre (106 dans le monde), shard de type `PST_ProductionBoost`. Inséré dans un bâtiment de production, il multiplie la sortie du cycle **sans consommer plus d’ingrédients** ; puissance × `boost²` (jusqu’à ×4). Slots : Constructeur/Fonderie 1 (boost +100 % par SOM), Assembleuse/Fonderie avancée/Raffinerie/Convertisseur 2 (+50 %), Façonneuse/Mélangeur/Accélérateur de particules/Encodeur quantique 4 (+25 %) ; Conditionneur, mineurs, extracteurs et générateurs : 0. Slots remplis = sortie ×2.
+- **Éclat de charge** (`Desc_CrystalShard_C`) : shard `PST_Overclock`, `mExtraPotential = 0.5` → +50 % de cadence max par éclat, 3 éclats max (250 %). Recettes (Constructeur/Établi) : 1 électrolimace bleue → 1 éclat (8 s), 1 jaune → 2 (12 s), 1 violette → 5 (24 s) ; boutique AWESOME : 10 coupons → 10 éclats. Recette avancée : Éclat de charge synthétique (Encodeur quantique).
 
 ## ⚡ Générateurs d'énergie
 

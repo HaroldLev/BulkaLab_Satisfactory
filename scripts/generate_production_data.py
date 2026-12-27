@@ -89,6 +89,11 @@ def number(value: Any, default: float = 0.0) -> float:
         return default
 
 
+def flag(value: Any) -> bool:
+    """Docs booleans are exported as the strings "True" / "False"."""
+    return str(value).strip().lower() == "true"
+
+
 def clean_name(value: str) -> str:
     return PREFIX_RE.sub("", value or "").strip()
 
@@ -137,6 +142,19 @@ def main() -> None:
     output = args.output or project / "src" / "data" / "production-data.json"
     en_classes = flatten_classes(load_docs(args.docs_dir / "en-US.json"))
     fr_classes = flatten_classes(load_docs(args.docs_dir / "fr.json"))
+
+    # Somersloop (Desc_WAT1_C) is a PST_ProductionBoost shard: each one adds
+    # mExtraProductionBoost to the building's output multiplier, scaled by the
+    # building's mProductionShardBoostMultiplier. Buildings that do not
+    # override their slot size (mOverrideProductionShardSlotSize=False) use the
+    # game default of 1 slot at boost 1.0, so filling every slot always doubles
+    # the output (1x1.0, 2x0.5, 4x0.25). Buildings with
+    # mCanChangeProductionBoost=False (miners, packagers, generators...) cannot
+    # be amplified at all. The boost multiplies outputs only: ingredient
+    # consumption per cycle is unchanged, while power draw scales with
+    # boost^mProductionBoostPowerConsumptionExponent (2.0 in the Docs).
+    somersloop_entry = en_classes.get("Desc_WAT1_C", {})
+    somersloop_extra_boost = number(somersloop_entry.get("mExtraProductionBoost"), 1.0) or 1.0
 
     current_items = json.loads((project / "src" / "data" / "items.json").read_text(encoding="utf-8"))
     current_buildings = json.loads((project / "src" / "data" / "buildings.json").read_text(encoding="utf-8"))
@@ -239,7 +257,11 @@ def main() -> None:
             recipe["powerAverage"] = compact_number(constant + factor / 2)
         recipes.append(recipe)
 
-    used_items = sorted({io["item"] for recipe in recipes for io in recipe["inputs"] + recipe["outputs"]})
+    # Extra item referenced by the calculator UI (Somersloop) even though no
+    # production recipe consumes or produces it. The AWESOME coupon descriptor
+    # is not exported in the Docs, so coupon costs stay UI text only.
+    extra_items = {"Desc_WAT1_C"}
+    used_items = sorted({io["item"] for recipe in recipes for io in recipe["inputs"] + recipe["outputs"]} | extra_items)
     used_buildings = sorted({building for recipe in recipes for building in recipe["buildingOptions"]})
 
     items: list[dict[str, Any]] = []
@@ -295,6 +317,20 @@ def main() -> None:
             "power": compact_number(number(entry.get("mPowerConsumption"))),
             "craftSpeed": compact_number(number(entry.get("mManufacturingSpeed"), 1) or 1),
         }
+        # Power draw = base * clock^powerExponent * outputBoost^boostPowerExponent
+        # (Docs 1.2.5.3: 1.321929 = log2(2.5) for production buildings, 2.0 for
+        # the production boost). Overclock shards (PST_Overclock) each add
+        # mExtraPotential=0.5 to the max clock, 3 shards max -> 250%.
+        building["powerExponent"] = compact_number(number(entry.get("mPowerConsumptionExponent"), 1.321929) or 1.321929)
+        building["boostPowerExponent"] = compact_number(number(entry.get("mProductionBoostPowerConsumptionExponent"), 2.0) or 2.0)
+        if flag(entry.get("mCanChangeProductionBoost")):
+            override_slots = flag(entry.get("mOverrideProductionShardSlotSize"))
+            slots = int(number(entry.get("mProductionShardSlotSize"))) if override_slots else 1
+            boost_multiplier = number(entry.get("mProductionShardBoostMultiplier"), 1.0) if override_slots else 1.0
+            building["somersloopSlots"] = slots
+            building["somersloopBoost"] = compact_number(boost_multiplier * somersloop_extra_boost)
+        else:
+            building["somersloopSlots"] = 0
         estimated_max = number(entry.get("mEstimatedMaximumPowerConsumption"))
         if number(entry.get("mPowerConsumption")) == 0 and estimated_max > 0:
             building["variablePower"] = True

@@ -32,7 +32,7 @@ Les données sont des imports JSON locaux dans `src/data/` :
 - `buildings.json` : 55 bâtiments pour les pages initiales ;
 - `resources.json` et `generator-fuels.json` : références de production et d’énergie ;
 - `map-data.json` : marqueurs de carte ;
-- `production-data.json` : **168 items, 290 recettes dont 113 alternatives et 11 bâtiments**, généré depuis les Docs officielles 1.2.5.3 pour le calculateur uniquement.
+- `production-data.json` : **169 items, 290 recettes dont 113 alternatives et 11 bâtiments**, généré depuis les Docs officielles 1.2.5.3 pour le calculateur uniquement.
 
 Les types des pages initiales sont dans `src/types/index.ts`. Les types du solveur sont dans `src/lib/production/types.ts`. Ne pas mélanger les identifiants simples du dataset initial avec les classes Unreal du dataset de production.
 
@@ -41,9 +41,11 @@ Les types des pages initiales sont dans `src/types/index.ts`. Les types du solve
 Implémentation sans librairie de graphe ou de calcul ajoutée :
 
 - `src/lib/production/simplex.ts` : simplexe deux phases pour `A x ≤ b`, `x ≥ 0` ;
-- `src/lib/production/solver.ts` : sélection des recettes, contraintes de bilan, sous-produits, sources externes et mise à l’échelle ;
-- `src/components/production/ProductionGraph.tsx` : graphe SVG/HTML avec layout en colonnes, liens courbe, icônes, zoom et défilement ;
-- `src/pages/ProductionPage.tsx` : objectifs multiples, disponibilités et configuration des recettes.
+- `src/lib/production/solver.ts` : sélection des recettes, contraintes de bilan, sous-produits, sources externes, verrouillage des alternatives, optimisation auto, Somersloops/cadence et mise à l’échelle ;
+- `src/lib/production/machines.ts` : constantes et helpers Somersloops/éclats/cadence (Docs 1.2.5.3) ;
+- `src/lib/production/storage.ts` : productions sauvegardées et réglages dans le `localStorage`, besoins amont des chaînes ;
+- `src/components/production/ProductionGraph.tsx` : graphe SVG/HTML avec layout en colonnes, liens courbe, icônes, badges machine, zoom et défilement ;
+- `src/pages/ProductionPage.tsx` : objectifs multiples, disponibilités et sources liées, configuration des recettes et des machines, productions sauvegardées et panneaux de synthèse.
 
 Pour chaque item interne, le solveur impose `production - consommation >= objectif`. Il minimise les bâtiments équivalents à 100 %. En mode Entrées, le facteur global est le minimum des ratios `disponibilité / besoin`, puis tous les objectifs sont recalculés.
 
@@ -124,8 +126,10 @@ src/
 ├── lib/production/
 │   ├── data.ts
 │   ├── format.ts
+│   ├── machines.ts
 │   ├── simplex.ts
 │   ├── solver.ts
+│   ├── storage.ts
 │   └── types.ts
 ├── pages/
 │   ├── DashboardPage.tsx

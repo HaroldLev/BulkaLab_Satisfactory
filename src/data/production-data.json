@@ -1,10 +1,10 @@
 {
   "meta": {
     "gameVersion": "1.2.5.3",
-    "generatedAt": "2026-12-27T17:12:30.569632+00:00",
+    "generatedAt": "2026-12-27T17:42:52.238817+00:00",
     "source": "Satisfactory CommunityResources/Docs en-US.json + fr.json",
     "counts": {
-      "items": 168,
+      "items": 169,
       "recipes": 290,
       "alternateRecipes": 113,
       "buildings": 11
@@ -1925,6 +1925,18 @@
       "isFluid": false,
       "color": "#3ad46a",
       "icon": "/assets/icons/items/Desc_UraniumCell_C.webp"
+    },
+    {
+      "id": "Desc_WAT1_C",
+      "className": "Desc_WAT1_C",
+      "name": "Somersloop",
+      "nameFr": "Somersloop",
+      "category": "component",
+      "tier": 0,
+      "stackSize": 50,
+      "isFluid": false,
+      "color": "#ff9f43",
+      "icon": "/assets/icons/items/Desc_WAT1_C.webp"
     },
     {
       "id": "Desc_Water_C",
@@ -10562,6 +10574,10 @@
       "nameFr": "Assembleuse",
       "power": 15,
       "craftSpeed": 1,
+      "powerExponent": 1.321929,
+      "boostPowerExponent": 2,
+      "somersloopSlots": 2,
+      "somersloopBoost": 0.5,
       "icon": "/assets/icons/buildings/Build_AssemblerMk1_C.webp"
     },
     {
@@ -10571,6 +10587,10 @@
       "nameFr": "Mélangeur",
       "power": 75,
       "craftSpeed": 1,
+      "powerExponent": 1.321929,
+      "boostPowerExponent": 2,
+      "somersloopSlots": 4,
+      "somersloopBoost": 0.25,
       "icon": "/assets/icons/buildings/Build_Blender_C.webp"
     },
     {
@@ -10580,6 +10600,10 @@
       "nameFr": "Constructeur",
       "power": 4,
       "craftSpeed": 1,
+      "powerExponent": 1.321929,
+      "boostPowerExponent": 2,
+      "somersloopSlots": 1,
+      "somersloopBoost": 1,
       "icon": "/assets/icons/buildings/Build_ConstructorMk1_C.webp"
     },
     {
@@ -10589,6 +10613,10 @@
       "nameFr": "Convertisseur",
       "power": 0,
       "craftSpeed": 1,
+      "powerExponent": 1.321929,
+      "boostPowerExponent": 2,
+      "somersloopSlots": 2,
+      "somersloopBoost": 0.5,
       "variablePower": true,
       "powerMin": 100,
       "powerMax": 400,
@@ -10601,6 +10629,10 @@
       "nameFr": "Fonderie avancée",
       "power": 16,
       "craftSpeed": 1,
+      "powerExponent": 1.321929,
+      "boostPowerExponent": 2,
+      "somersloopSlots": 2,
+      "somersloopBoost": 0.5,
       "icon": "/assets/icons/buildings/Build_FoundryMk1_C.webp"
     },
     {
@@ -10610,6 +10642,10 @@
       "nameFr": "Accélérateur de particules",
       "power": 0,
       "craftSpeed": 1,
+      "powerExponent": 1.321929,
+      "boostPowerExponent": 2,
+      "somersloopSlots": 4,
+      "somersloopBoost": 0.25,
       "variablePower": true,
       "powerMin": 250,
       "powerMax": 1500,
@@ -10622,6 +10658,10 @@
       "nameFr": "Façonneuse",
       "power": 55,
       "craftSpeed": 1,
+      "powerExponent": 1.321929,
+      "boostPowerExponent": 2,
+      "somersloopSlots": 4,
+      "somersloopBoost": 0.25,
       "icon": "/assets/icons/buildings/Build_ManufacturerMk1_C.webp"
     },
     {
@@ -10631,6 +10671,10 @@
       "nameFr": "Raffinerie",
       "power": 30,
       "craftSpeed": 1,
+      "powerExponent": 1.321929,
+      "boostPowerExponent": 2,
+      "somersloopSlots": 2,
+      "somersloopBoost": 0.5,
       "icon": "/assets/icons/buildings/Build_OilRefinery_C.webp"
     },
     {
@@ -10640,6 +10684,9 @@
       "nameFr": "Conditionneur",
       "power": 10,
       "craftSpeed": 1,
+      "powerExponent": 1.321929,
+      "boostPowerExponent": 2,
+      "somersloopSlots": 0,
       "icon": "/assets/icons/buildings/Build_Packager_C.webp"
     },
     {
@@ -10649,6 +10696,10 @@
       "nameFr": "Encodeur quantique",
       "power": 0,
       "craftSpeed": 1,
+      "powerExponent": 1.321929,
+      "boostPowerExponent": 2,
+      "somersloopSlots": 4,
+      "somersloopBoost": 0.25,
       "variablePower": true,
       "powerMin": 0,
       "powerMax": 2000,
@@ -10661,6 +10712,10 @@
       "nameFr": "Fonderie",
       "power": 4,
       "craftSpeed": 1,
+      "powerExponent": 1.321929,
+      "boostPowerExponent": 2,
+      "somersloopSlots": 1,
+      "somersloopBoost": 1,
       "icon": "/assets/icons/buildings/Build_SmelterMk1_C.webp"
     }
   ]

@@ -10,7 +10,7 @@ const COLUMN_WIDTH = 320
 const ROW_HEIGHT = 112
 const MARGIN = 36
 const RECIPE_WIDTH = 248
-const RECIPE_HEIGHT = 84
+const RECIPE_HEIGHT = 100
 const ITEM_WIDTH = 190
 const ITEM_HEIGHT = 66
 
@@ -239,7 +239,7 @@ function NodeCard({ position, selected, onSelect }: {
             : 'border-white/[0.11] bg-gradient-to-br from-[#182230] to-[#0e1622] text-slate-100'
         } ${selected ? 'ring-2 ring-orange-200 ring-offset-2 ring-offset-[#0b1520]' : ''}`}
         style={{ left: position.x, top: position.y, width: position.width, height: position.height }}
-        title={`${recipe.nameFr} — ${formatRate(node.buildingCount)} × ${building?.nameFr ?? recipe.building}`}
+        title={`${recipe.nameFr} — ${formatRate(node.buildingCount)} × ${building?.nameFr ?? recipe.building}${node.somersloops > 0 ? ` · ${node.somersloops} Somersloop(s) (sortie ×${formatRate(node.outputBoost)})` : ''}${node.clock !== 100 ? ` · cadence ${formatRate(node.clock)} %` : ''}${node.shardsPerBuilding > 0 ? ` · ${node.shardsPerBuilding} éclat(s) de charge/bâtiment` : ''}`}
       >
         <div className="flex items-center gap-2">
           <GameIcon src={building?.icon} name={building?.nameFr ?? recipe.building} size="sm" className="rounded-lg" />
@@ -255,6 +255,25 @@ function NodeCard({ position, selected, onSelect }: {
           <span>{formatRate(node.cyclesPerMin)} cycles/min</span>
           <span>{formatPower(node.powerAverage)} MW{recipe.variablePower ? ' moy.' : ''}</span>
         </div>
+        {(node.somersloops > 0 || node.clock !== 100) && (
+          <div className="mt-1 flex flex-wrap gap-1">
+            {node.somersloops > 0 && (
+              <span className="rounded-full bg-fuchsia-500/25 px-1.5 py-0.5 text-[0.5rem] font-bold text-fuchsia-100" title={`Sortie ×${formatRate(node.outputBoost)} sans consommer plus d'ingrédients`}>
+                SOM ×{node.somersloops}
+              </span>
+            )}
+            {node.clock !== 100 && (
+              <span className="rounded-full bg-sky-500/25 px-1.5 py-0.5 text-[0.5rem] font-bold text-sky-100">
+                {formatRate(node.clock)} %
+              </span>
+            )}
+            {node.shardsPerBuilding > 0 && (
+              <span className="rounded-full bg-amber-500/25 px-1.5 py-0.5 text-[0.5rem] font-bold text-amber-100" title="Éclats de charge requis par bâtiment">
+                ⚡{node.shardsPerBuilding}
+              </span>
+            )}
+          </div>
+        )}
       </button>
     )
   }
