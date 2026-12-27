@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Item } from '../types'
+import { assetUrl } from '../lib/assets'
 
 const CATEGORY_LABELS: Record<string, string> = {
   raw: 'Ressource brute',
@@ -41,6 +42,7 @@ export function GameIcon({
   className?: string
 }) {
   const [failed, setFailed] = useState(false)
+  const resolvedSrc = assetUrl(src)
   const pixels = SIZE_PX[size]
   const initials = name
     .split(/\s+/)
@@ -60,9 +62,9 @@ export function GameIcon({
         boxShadow: `inset 0 1px 0 rgba(255,255,255,.06), 0 8px 24px ${color}12`,
       }}
     >
-      {src && !failed ? (
+      {resolvedSrc && !failed ? (
         <img
-          src={src}
+          src={resolvedSrc}
           alt={name}
           loading="lazy"
           draggable={false}

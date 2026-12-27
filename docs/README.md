@@ -3,8 +3,9 @@
 ## Index
 
 - [Project Overview](../context/project-overview.md) — état actuel, vision et roadmap ;
-- [Données du jeu](../context/satisfactory-game-data.md) — dataset applicatif et extraction officielle ;
-- [Stack technique](../context/tech-stack.md) — technologies, navigation et projection de la carte ;
+- [Données du jeu](../context/satisfactory-game-data.md) — pages initiales, dataset du calculateur et extraction complète ;
+- [Stack technique](../context/tech-stack.md) — technologies, navigation, solveur et projection de la carte ;
+- [Calculateur de production](production-calculator.md) — usage, algorithme, données, puissance et limites ;
 - [Assets du jeu](game-assets.md) — sources locales, extraction, optimisation, droits et redistribution.
 
 ## Skills Vibe
@@ -28,11 +29,12 @@ npm install
 npm run dev
 ```
 
-Application : **http://localhost:5173/**.
+Application : **http://localhost:5173/**. Calculateur : **http://localhost:5173/#production**.
 
 Vérifications :
 
 ```powershell
+npm run test:production
 npx tsc -b
 npm run build
 ```
@@ -45,14 +47,15 @@ Au début de chaque session :
 2. charger le skill `project-context` ;
 3. lire les trois fichiers de `context/` dans l’ordre indiqué par le skill ;
 4. charger les skills spécialisés selon les besoins ;
-5. lire `docs/game-assets.md` avant de modifier ou redistribuer les icônes/cartes.
+5. lire `docs/production-calculator.md` avant de modifier le solveur ;
+6. lire `docs/game-assets.md` avant de modifier ou redistribuer les icônes/cartes.
 
 ## Contribution
 
 1. Créer une branche pour la fonctionnalité ;
-2. vérifier TypeScript, le build et le comportement navigateur concerné ;
+2. vérifier TypeScript, les tests du solveur, le build et le comportement navigateur concerné ;
 3. mettre à jour le contexte et les skills si nécessaire ;
-4. committer puis ouvrir une Pull Request.
+4. committer puis ouvrir une Pull Request selon l’autorisation de l’utilisateur.
 
 ## Mise à jour du contexte
 

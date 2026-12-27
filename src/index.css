@@ -305,6 +305,17 @@ select:focus-visible {
   .map-marker:hover > span {
     filter: brightness(1.2) drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
   }
+
+  .production-graph-scroll {
+    background: #0b1520;
+    scrollbar-color: #2b3649 #0b1520;
+    scrollbar-width: thin;
+  }
+  .production-graph-canvas {
+    background-color: #0b1520;
+    background-image: radial-gradient(circle, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
 }
 
 @keyframes fade-up {

@@ -1,6 +1,13 @@
 # BulkaLab Satisfactory
 
-Application web communautaire dédiée à **Satisfactory** : base de connaissances, données de production et carte interactive de MASSAGE-2 (AB).
+Application web communautaire dédiée à **Satisfactory** : base de connaissances, calculateur de production et carte interactive de MASSAGE-2 (AB).
+
+## Version en ligne
+
+- **Application** : https://haroldlev.github.io/BulkaLab_Satisfactory/
+- **Calculateur** : https://haroldlev.github.io/BulkaLab_Satisfactory/#production
+
+Le workflow `.github/workflows/deploy-pages.yml` construit, teste et déploie l’application sur GitHub Pages à chaque push sur `main`.
 
 ## Application actuelle
 
@@ -8,9 +15,10 @@ Application web communautaire dédiée à **Satisfactory** : base de connaissanc
 - **Items** : 122 items avec recherche, catégories et icônes du jeu ;
 - **Recettes** : 157 recettes standards et alternatives ;
 - **Bâtiments** : 55 bâtiments avec énergie, ports et recettes associées ;
+- **Calculateur de production** : graphe interactif basé sur 290 recettes officielles, sorties multiples, recettes alternatives, sources externes et mode Entrées/Sorties ;
 - **Carte interactive** : 608 ressources, 118 disques durs, 106 somersloops et 1 242 slugs, avec zoom, déplacement, filtres et coordonnées monde.
 
-L’interface utilise un thème sombre premium responsive, des panneaux glassmorphism et des accents orange. Les URLs directes `#items`, `#recipes`, `#buildings` et `#map` sont supportées.
+L’interface utilise un thème sombre premium responsive, des panneaux glassmorphism et des accents orange. Les URLs directes `#items`, `#recipes`, `#buildings`, `#production` et `#map` sont supportées.
 
 ## Démarrage
 
@@ -21,9 +29,10 @@ npm install
 npm run dev
 ```
 
-Ouvrir **http://localhost:5173/**.
+Ouvrir **http://localhost:5173/** ou directement **http://localhost:5173/#production**.
 
 ```powershell
+npm run test:production
 npx tsc -b
 npm run build
 npm run preview
@@ -35,6 +44,7 @@ npm run preview
 - Vite 6 ;
 - Tailwind CSS 3 ;
 - Lucide React ;
+- solveur linéaire et graphe SVG/HTML internes, sans dépendance supplémentaire ;
 - données JSON locales et assets WebP.
 
 ## Structure
@@ -43,8 +53,9 @@ npm run preview
 06_Satisfactory/
 ├── .vibe/skills/          # Skills Vibe réutilisables
 ├── context/               # Contexte projet, données et stack pour l'IA
-├── docs/                  # Documentation, dont game-assets.md
+├── docs/                  # Documentation des assets et du calculateur
 ├── public/assets/         # Icônes, carte et notice des assets
+├── scripts/               # Générateur de données et tests du solveur
 ├── src/                   # Application React
 ├── AGENTS.md              # Instructions pour les agents IA
 └── README.md
@@ -55,6 +66,7 @@ npm run preview
 - [Vue d’ensemble et roadmap](context/project-overview.md)
 - [Données du jeu](context/satisfactory-game-data.md)
 - [Stack technique](context/tech-stack.md)
+- [Calculateur de production](docs/production-calculator.md)
 - [Sources, extraction et droits des assets](docs/game-assets.md)
 
 ## Licence et marques

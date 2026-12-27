@@ -6,7 +6,7 @@
 
 - consulter les items, recettes, bâtiments et ressources ;
 - calculer et optimiser leurs chaînes de production ;
-- visualiser les ratios et la carte des ressources ;
+- visualiser les flux et la carte des ressources ;
 - planifier leurs usines.
 
 ## Repository GitHub
@@ -15,7 +15,7 @@
 - **Owner** : HaroldLev
 - **Branche principale** : `main`
 
-Ne pousser ou publier des changements externes que dans la limite de l’autorisation de l’utilisateur.
+Ne pousser ou publier des changements externes que dans la limite de l’autorisation de l’utilisateur. Ne pas installer de nouvelle dépendance sans accord explicite.
 
 ## Structure du projet
 
@@ -23,13 +23,15 @@ Ne pousser ou publier des changements externes que dans la limite de l’autoris
 06_Satisfactory/
 ├── .vibe/skills/              # Skills Vibe réutilisables
 ├── context/
-│   ├── project-overview.md    # État actuel, vision et roadmap
+│   ├── project-overview.md
 │   ├── satisfactory-game-data.md
 │   └── tech-stack.md
 ├── docs/
 │   ├── README.md
-│   └── game-assets.md         # Sources, extraction et droits des assets
+│   ├── game-assets.md
+│   └── production-calculator.md
 ├── public/assets/             # Icônes WebP, carte et NOTICE.txt
+├── scripts/                   # Générateur de données et tests du solveur
 ├── src/                       # Application React + TypeScript
 ├── AGENTS.md
 └── README.md
@@ -56,10 +58,11 @@ Charger aussi `vibe:skill-creator` avant de créer ou modifier un `SKILL.md`.
 
 1. Charger `project-context`, puis lire les trois fichiers de `context/` dans l’ordre indiqué.
 2. Charger les skills spécialisés nécessaires.
-3. Pour toute question de données, distinguer le dataset applicatif initial de l’extraction officielle 1.2.5.3.
-4. Après une évolution significative, mettre à jour le contexte et les skills concernés.
-5. Vérifier TypeScript, le build et le parcours navigateur affecté avant de déclarer le travail terminé.
-6. Proposer le commit/push ; ne publier que si l’utilisateur l’a autorisé.
+3. Distinguer les pages initiales, le dataset officiel du calculateur et l’extraction Docs complète.
+4. Lire `docs/production-calculator.md` avant toute modification du solveur.
+5. Après une évolution significative, mettre à jour le contexte et les skills concernés.
+6. Vérifier les tests du solveur, TypeScript, le build et le parcours navigateur affecté.
+7. Proposer le commit/push ; ne publier que si l’utilisateur l’a autorisé.
 
 ## Stack technique actuelle
 
@@ -68,17 +71,19 @@ Charger aussi `vibe:skill-creator` avant de créer ou modifier un `SKILL.md`.
 - **État** : `useState` / `useMemo`, sans state manager global.
 - **Navigation** : hash routing maison dans `src/App.tsx`, sans React Router.
 - **Données** : JSON locaux dans `src/data/`.
+- **Calculateur** : simplexe et graphe SVG/HTML internes dans `src/lib/production/` et `src/components/production/`.
 - **Assets** : WebP dans `public/assets/`, avec fallbacks à initiales.
 - **Carte** : implémentation custom dans `src/pages/MapPage.tsx`.
-- **Commandes** : `npm run dev`, `npx tsc -b`, `npm run build`, `npm run preview`.
+- **Commandes** : `npm run dev`, `npm run test:production`, `npx tsc -b`, `npm run build`, `npm run preview`.
 
-Détails : `context/tech-stack.md`.
+Détails : `context/tech-stack.md` et `docs/production-calculator.md`.
 
 ## Données et assets du jeu
 
-- Le dataset applicatif contient actuellement **122 items, 157 recettes et 55 bâtiments**.
-- L’extraction Docs officielle **1.2.5.3** est plus exhaustive mais n’est pas encore fusionnée avec ce dataset.
-- Ne jamais inventer une icône ou une correspondance de classe incertaine : conserver le fallback.
+- Les pages initiales contiennent **122 items, 157 recettes et 55 bâtiments**.
+- Le calculateur `#production` utilise `production-data.json` : **168 items, 290 recettes dont 113 alternatives et 11 bâtiments**, générés depuis les Docs officielles 1.2.5.3.
+- L’extraction Docs complète est plus exhaustive mais n’alimente pas encore les pages initiales.
+- Ne jamais inventer une icône, une recette ou une correspondance de classe incertaine : conserver le fallback ou signaler la limite.
 - Ne pas committer les exports bruts, archives du jeu ou outils volumineux de `%LOCALAPPDATA%\BulkaLab\`.
 - Lire `docs/game-assets.md` avant toute extraction, modification ou redistribution d’assets.
 - Conserver `public/assets/NOTICE.txt` avec les icônes et la carte.
@@ -88,6 +93,7 @@ Détails : `context/tech-stack.md`.
 - **Wiki** : https://satisfactory.wiki.gg/
 - **Satisfactory Calculator** : https://satisfactory-calculator.com/
 - **Données projet** : `context/satisfactory-game-data.md`
+- **Calculateur** : `docs/production-calculator.md`
 - **Assets et droits** : `docs/game-assets.md`
 
 ## Notes importantes

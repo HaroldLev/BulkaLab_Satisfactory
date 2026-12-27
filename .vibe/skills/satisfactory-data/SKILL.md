@@ -9,11 +9,12 @@ Aide-mémoire pour **Satisfactory**. Les tableaux historiques ci-dessous ciblent
 
 ## Sources BulkaLab à consulter en premier
 
-- **Application actuelle** : `src/data/` contient 122 items, 157 recettes et 55 bâtiments. C’est la source de vérité des valeurs affichées.
-- **Extraction officielle 1.2.5.3** : les Docs locales ont produit 872 recettes, 190 items et 546 bâtiments, mais ne sont pas encore fusionnées avec le dataset applicatif. Ne pas confondre ces deux sources.
-- **Assets** : 750 icônes WebP ; matching de 107/122 items et 53/55 bâtiments. Conserver le fallback à initiales lorsqu’aucune correspondance officielle fiable n’existe.
+- **Pages initiales** : `items.json`, `recipes.json` et `buildings.json` contiennent 122 items, 157 recettes et 55 bâtiments.
+- **Calculateur `#production`** : `production-data.json` contient 168 items, 290 recettes dont 113 alternatives et 11 bâtiments, générés depuis les Docs officielles 1.2.5.3. C’est la source à utiliser pour les calculs de production.
+- **Extraction Docs complète** : 872 recettes, 190 items et 546 bâtiments, pas encore fusionnée avec les pages initiales. Ne pas confondre ces trois niveaux.
+- **Assets** : 750 icônes WebP ; matching de 107/122 items et 53/55 bâtiments des pages initiales. Conserver le fallback à initiales lorsqu’aucune correspondance officielle fiable n’existe.
 - **Carte** : `src/data/map-data.json` contient 608 ressources, 118 disques durs, 106 somersloops et 1 242 slugs.
-- **Contexte détaillé** : lire `context/satisfactory-game-data.md` et, pour les assets, `docs/game-assets.md`.
+- **Contexte détaillé** : lire `context/satisfactory-game-data.md`, `docs/production-calculator.md` pour le solveur et `docs/game-assets.md` pour les assets.
 
 Toujours vérifier la version du jeu et la source avant de donner une valeur comme actuelle.
 

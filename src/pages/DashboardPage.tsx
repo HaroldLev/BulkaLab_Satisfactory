@@ -7,6 +7,7 @@ import {
   Map as MapIcon,
   Package,
   Sparkles,
+  Workflow,
   Zap,
 } from 'lucide-react'
 import { stats, items, buildings } from '../data'
@@ -14,6 +15,7 @@ import mapDataJson from '../data/map-data.json'
 import type { MapData } from '../types'
 import type { Tab } from '../App'
 import { ItemIcon } from '../components/ItemBadge'
+import { assetUrl } from '../lib/assets'
 
 const mapData = mapDataJson as MapData
 const FEATURED_IDS = ['iron-ore', 'iron-ingot', 'iron-plate', 'copper-ingot', 'cable', 'steel-ingot']
@@ -61,7 +63,7 @@ export default function DashboardPage({ onNavigate }: { onNavigate: (tab: Tab) =
           onClick={() => onNavigate('map')}
           className="glass-panel glass-panel-hover group relative min-h-[340px] overflow-hidden rounded-[28px] text-left"
         >
-          <img src="/assets/map/preview.webp" alt="Carte de Satisfactory" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <img src={assetUrl('/assets/map/preview.webp')} alt="Carte de Satisfactory" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#070a0f] via-[#070a0f]/25 to-[#070a0f]/10" />
           <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-soft" /> Interactive map
@@ -114,6 +116,7 @@ export default function DashboardPage({ onNavigate }: { onNavigate: (tab: Tab) =
           <div className="mt-5 space-y-2">
             <QuickLink icon={FlaskConical} title="Recettes" subtitle="Chaînes de production" onClick={() => onNavigate('recipes')} />
             <QuickLink icon={Factory} title="Bâtiments" subtitle="Énergie et production" onClick={() => onNavigate('buildings')} />
+            <QuickLink icon={Workflow} title="Calculateur" subtitle="Créer une chaîne de production" onClick={() => onNavigate('production')} />
             <QuickLink icon={MapIcon} title="Carte" subtitle="Ressources et points d’intérêt" onClick={() => onNavigate('map')} />
           </div>
         </div>

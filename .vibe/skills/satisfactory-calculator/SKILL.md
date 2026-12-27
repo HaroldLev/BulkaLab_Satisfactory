@@ -7,6 +7,19 @@ description: Outils et méthodes pour calculer les chaînes de production Satisf
 
 Méthodes et outils pour calculer les chaînes de production dans **Satisfactory**.
 
+## Solveurs BulkaLab à utiliser en priorité
+
+Pour toute modification du calculateur `#production`, lire `docs/production-calculator.md` et utiliser le dataset `src/data/production-data.json` : **168 items, 290 recettes dont 113 alternatives et 11 bâtiments**, issus des Docs officielles 1.2.5.3. Ne pas utiliser l’ancien `recipes.json` de 157 recettes pour ce module.
+
+- `ProductionCalculator` dans `src/lib/production/solver.ts` gère les sorties multiples, les sous-produits, les recettes forcées et les sources externes ;
+- le simplexe minimise les bâtiments équivalents à 100 % sous contraintes `production - consommation >= objectif` ;
+- en mode Entrées, le facteur global est le minimum des ratios `disponibilité / besoin`, puis le graphe est recalculé ;
+- les recettes par défaut privilégient le produit principal pour éviter les boucles involontaires ;
+- les bâtiments variables affichent une puissance moyenne `constante + facteur / 2`, avec min/max ;
+- ne pas ajouter de dépendance sans demander l’autorisation explicite de l’utilisateur.
+
+Vérifier avec `npm run test:production`, `npx tsc -b`, `npm run build` et le parcours navigateur affecté. Les tests actuels couvrent Iron Plate, Plastic, le recyclé officiel, les sorties multiples, les entrées limitantes/excédentaires et le facteur zéro.
+
 ## 🧮 Calculs de base
 
 ### Formule de production

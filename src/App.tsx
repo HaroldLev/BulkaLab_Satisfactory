@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Boxes,
   Code2,
@@ -9,21 +9,25 @@ import {
   LayoutDashboard,
   Map as MapIcon,
   Package,
+  Workflow,
 } from 'lucide-react'
 import { stats } from './data'
+import { productionData } from './lib/production/data'
 import ItemsPage from './pages/ItemsPage'
 import RecipesPage from './pages/RecipesPage'
 import BuildingsPage from './pages/BuildingsPage'
 import DashboardPage from './pages/DashboardPage'
 import MapPage from './pages/MapPage'
+import ProductionPage from './pages/ProductionPage'
 
-export type Tab = 'dashboard' | 'items' | 'recipes' | 'buildings' | 'map'
+export type Tab = 'dashboard' | 'items' | 'recipes' | 'buildings' | 'production' | 'map'
 
 const TABS = [
   { id: 'dashboard' as const, label: 'Vue d’ensemble', shortLabel: 'Accueil', icon: LayoutDashboard },
   { id: 'items' as const, label: 'Items', shortLabel: 'Items', icon: Package },
   { id: 'recipes' as const, label: 'Recettes', shortLabel: 'Recettes', icon: FlaskConical },
   { id: 'buildings' as const, label: 'Bâtiments', shortLabel: 'Bâtiments', icon: Factory },
+  { id: 'production' as const, label: 'Calculateur de production', shortLabel: 'Production', icon: Workflow },
   { id: 'map' as const, label: 'Carte interactive', shortLabel: 'Carte', icon: MapIcon },
 ]
 
@@ -32,6 +36,7 @@ const PAGE_META: Record<Tab, { title: string; subtitle: string }> = {
   items: { title: 'Base des items', subtitle: 'Ressources, composants, fluides et équipements' },
   recipes: { title: 'Recettes de production', subtitle: 'Ingrédients, cadence et bâtiments associés' },
   buildings: { title: 'Bâtiments', subtitle: 'Production, énergie, extraction et logistique' },
+  production: { title: 'Calculateur de production', subtitle: 'Concevez vos chaînes et ajustez les entrées comme les sorties' },
   map: { title: 'Carte interactive', subtitle: 'Explorez MASSAGE-2 (AB) et ses ressources' },
 }
 
@@ -52,7 +57,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
   )
 }
 
-const VALID_TABS = new Set<Tab>(['dashboard', 'items', 'recipes', 'buildings', 'map'])
+const VALID_TABS = new Set<Tab>(['dashboard', 'items', 'recipes', 'buildings', 'production', 'map'])
 
 function tabFromHash(): Tab {
   const hash = window.location.hash.replace(/^#/, '') as Tab
@@ -61,6 +66,7 @@ function tabFromHash(): Tab {
 
 export default function App() {
   const [tab, setTab] = useState<Tab>(tabFromHash)
+  const mobileNavRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const onLocationChange = () => setTab(tabFromHash())
@@ -71,6 +77,14 @@ export default function App() {
       window.removeEventListener('hashchange', onLocationChange)
     }
   }, [])
+
+  useEffect(() => {
+    const nav = mobileNavRef.current
+    const active = nav?.querySelector<HTMLElement>('[data-active="true"]')
+    if (!nav || !active) return
+    const left = active.offsetLeft - nav.clientWidth / 2 + active.clientWidth / 2
+    nav.scrollTo({ left, behavior: 'smooth' })
+  }, [tab])
 
   const navigate = (next: Tab) => {
     setTab(next)
@@ -102,8 +116,8 @@ export default function App() {
               >
                 <Icon size={18} strokeWidth={active ? 2.3 : 1.8} />
                 <span>{item.label}</span>
-                {item.id === 'map' && (
-                  <span className="ml-auto rounded-full bg-sky-400/10 px-2 py-0.5 text-[0.6rem] font-bold text-sky-300">NEW</span>
+                {item.id === 'production' && (
+                  <span className="ml-auto rounded-full bg-orange-400/10 px-2 py-0.5 text-[0.6rem] font-bold text-orange-300">NEW</span>
                 )}
               </button>
             )
@@ -142,13 +156,14 @@ export default function App() {
             <Brand />
             <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[0.6rem] text-slate-400">v1.2.5.3</span>
           </div>
-          <nav className="flex gap-1 overflow-x-auto px-3 pb-3">
+          <nav ref={mobileNavRef} className="flex gap-1 overflow-x-auto px-3 pb-3">
             {TABS.map((item) => {
               const Icon = item.icon
               const active = tab === item.id
               return (
                 <button
                   key={item.id}
+                  data-active={active}
                   onClick={() => navigate(item.id)}
                   className={`flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
                     active ? 'bg-satisfied-orange/15 text-orange-300' : 'text-slate-500'
@@ -170,7 +185,9 @@ export default function App() {
           <div className="flex items-center gap-3">
             <span className="chip">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              {stats.items} items · {stats.recipes} recettes
+              {tab === 'production'
+                ? `${productionData.meta.counts.items} items · ${productionData.meta.counts.recipes} recettes`
+                : `${stats.items} items · ${stats.recipes} recettes`}
             </span>
             <span className="chip font-mono">BUILD 1.2.5.3</span>
           </div>
@@ -182,6 +199,7 @@ export default function App() {
             {tab === 'items' && <ItemsPage />}
             {tab === 'recipes' && <RecipesPage />}
             {tab === 'buildings' && <BuildingsPage />}
+            {tab === 'production' && <ProductionPage />}
             {tab === 'map' && <MapPage />}
           </div>
 

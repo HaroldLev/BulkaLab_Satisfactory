@@ -27,7 +27,8 @@ L'objectif est de créer des outils pour aider les joueurs à optimiser leurs us
 │   ├── project-overview.md  # Vue d'ensemble et roadmap
 │   ├── satisfactory-game-data.md # Données du jeu (items, recettes)
 │   └── tech-stack.md        # Stack technique
-├── docs/                    # Documentation dont game-assets.md
+├── docs/                    # Documentation des assets et du calculateur
+├── scripts/                 # Générateur de données et tests du solveur
 ├── src/                     # Application React + TypeScript
 ├── public/assets/           # Icônes WebP, carte et NOTICE.txt
 ├── AGENTS.md                # Instructions pour les agents IA
@@ -42,6 +43,7 @@ Au début de chaque session, lis ces fichiers dans l'ordre :
 2. **`context/satisfactory-game-data.md`** — Dataset applicatif et extraction officielle
 3. **`context/tech-stack.md`** — Stack technique et conventions de code
 4. **`docs/game-assets.md`** — Obligatoire avant de modifier ou redistribuer les icônes/cartes
+5. **`docs/production-calculator.md`** — Obligatoire avant de modifier le solveur ou le graphe de production
 
 ## 🤖 Skills disponibles
 
@@ -69,7 +71,8 @@ Au début de chaque session, lis ces fichiers dans l'ordre :
 
 - Ce projet est un **outil communautaire non officiel**
 - Satisfactory est une marque de **Coffee Stain Studios AB**
-- Le dataset applicatif actuel contient 122 items, 157 recettes et 55 bâtiments ; les assets et la carte viennent de la version **1.2.5.3**
-- Ne pas confondre ce dataset avec l’extraction Docs officielle plus exhaustive, pas encore fusionnée
+- Les pages initiales contiennent 122 items, 157 recettes et 55 bâtiments ; le calculateur utilise `production-data.json` avec 168 items, 290 recettes et 11 bâtiments ; les assets et la carte viennent de la version **1.2.5.3**
+- Ne pas confondre les pages initiales, le dataset officiel du calculateur et l’extraction Docs complète
+- Pour toute modification du calculateur, lire `docs/production-calculator.md` et exécuter `npm run test:production`
 - Conserver les fallbacks à initiales pour les correspondances incertaines
 - Lire `docs/game-assets.md` et conserver `public/assets/NOTICE.txt` pour toute modification ou redistribution d’assets

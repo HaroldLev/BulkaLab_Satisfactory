@@ -18,6 +18,7 @@ import {
 import mapDataJson from '../data/map-data.json'
 import type { MapData, MapMarker } from '../types'
 import { GameIcon } from '../components/ItemBadge'
+import { assetUrl } from '../lib/assets'
 
 const mapData = mapDataJson as unknown as MapData
 const MAP_SIZE = mapData.meta.mapSize
@@ -315,7 +316,7 @@ export default function MapPage() {
               {TILES.map((tile) => (
                 <img
                   key={tile.id}
-                  src={`/assets/map/tile-${tile.id}.webp`}
+                  src={assetUrl(`/assets/map/tile-${tile.id}.webp`)}
                   alt=""
                   draggable={false}
                   className="map-tile"
@@ -356,7 +357,7 @@ export default function MapPage() {
                           className="relative flex h-9 w-9 items-center justify-center rounded-full border-2 bg-[#0b1118]/95 shadow-[0_6px_18px_rgba(0,0,0,0.55)]"
                           style={{ borderColor: color, outline: isSelected ? '2px solid rgba(255,255,255,.9)' : undefined, outlineOffset: 3 }}
                         >
-                          {marker.icon ? <img src={marker.icon} alt="" draggable={false} className="h-6 w-6 object-contain" /> : <Mountain size={15} style={{ color }} />}
+                          {marker.icon ? <img src={assetUrl(marker.icon)} alt="" draggable={false} className="h-6 w-6 object-contain" /> : <Mountain size={15} style={{ color }} />}
                           {marker.purity && <span className="absolute -bottom-1 -right-1 h-2.5 w-2.5 rounded-full border-2 border-[#0b1118]" style={{ backgroundColor: color }} />}
                         </span>
                       ) : marker.type === 'somersloop' ? (

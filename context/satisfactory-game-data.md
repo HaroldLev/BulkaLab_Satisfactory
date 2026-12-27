@@ -5,19 +5,21 @@
 
 ## Sources de vérité dans BulkaLab
 
-Il existe actuellement **deux jeux de données distincts** :
+Il existe actuellement **trois niveaux de données distincts** :
 
-1. **Dataset applicatif initial**, utilisé par l’interface dans `src/data/` : **122 items, 157 recettes et 55 bâtiments**, auxquels s’ajoutent les ressources, combustibles et `map-data.json`. C’est la source de vérité pour les valeurs affichées par l’application actuelle.
-2. **Extraction des Docs officielles 1.2.5.3**, réalisée localement depuis `CommunityResources/Docs/en-US.json` : **872 recettes, 190 items, 546 bâtiments, 13 ressources, 546 catégories de bâtiments et 565 schematics**. Cette extraction plus exhaustive n’est pas encore fusionnée avec le dataset applicatif.
+1. **Dataset des pages initiales**, dans `items.json`, `recipes.json` et `buildings.json` : **122 items, 157 recettes et 55 bâtiments**. Il alimente les onglets Items, Recettes, Bâtiments et les statistiques associées.
+2. **Dataset du calculateur**, dans `production-data.json` : **168 items, 290 recettes dont 113 alternatives et 11 bâtiments**. Il est généré par `scripts/generate_production_data.py` depuis les Docs officielles 1.2.5.3 et alimente uniquement `#production`.
+3. **Extraction Docs complète 1.2.5.3** : **872 recettes, 190 items, 546 bâtiments, 13 ressources, 546 catégories et 565 schematics**. Elle n’est pas encore fusionnée avec les pages initiales.
 
 Les assets locaux contiennent **750 icônes optimisées**. Le matching actuel relie **107/122 items** et **53/55 bâtiments** ; les autres entrées utilisent volontairement un fallback à initiales. La carte contient **608 ressources, 118 disques durs, 106 somersloops et 1 242 slugs**.
 
 Pour toute modification :
 
-- utiliser les JSON de `src/data/` pour l’application ;
-- ne pas présenter l’extraction Docs comme déjà intégrée à l’interface ;
+- utiliser le JSON correspondant à la page concernée, sans mélanger les identifiants ;
+- ne pas présenter l’extraction Docs complète comme intégrée aux pages initiales ;
+- utiliser `production-data.json` pour tout calcul effectué par `#production` ;
 - vérifier la version du jeu avant de modifier une recette, une puissance ou un ratio ;
-- consulter `docs/game-assets.md` pour les icônes, la carte, les sources et les droits.
+- consulter `docs/production-calculator.md` pour le solveur et `docs/game-assets.md` pour les assets.
 
 ## Aide-mémoire historique 1.0+
 
