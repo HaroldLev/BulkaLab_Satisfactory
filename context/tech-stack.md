@@ -104,7 +104,7 @@ Le build produit `dist/`. Le bundle principal approche 1 Mo : le warning de chun
 ## Vérifications
 
 - `scripts/test-production.mjs` utilise l’API Vite déjà installée pour charger les modules TypeScript, sans nouveau runner ;
-- tests manuels Iron Plate/Plastic, sorties multiples, recyclé officiel, sources externes, entrées multiples, facteur zéro et puissance variable ;
+- tests manuels Iron Plate/Plastic, sorties multiples, recyclé officiel, sources externes, entrées multiples, facteur zéro, puissance variable, Somersloops, cadence/éclats, verrouillage des alternatives, optimisation auto et résumés de bâtiments ;
 - checks Playwright Core et Edge headless depuis les outils locaux hors dépôt : URLs, graphe, zoom, couches, recette recyclée, mode Entrées, source externe et mobile 390 px ;
 - aucune erreur console ni débordement horizontal dans les parcours validés.
 

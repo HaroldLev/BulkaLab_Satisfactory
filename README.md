@@ -15,7 +15,7 @@ Le workflow `.github/workflows/deploy-pages.yml` construit, teste et déploie l�
 - **Items** : 122 items avec recherche, catégories et icônes du jeu ;
 - **Recettes** : 157 recettes standards et alternatives ;
 - **Bâtiments** : 55 bâtiments avec énergie, ports et recettes associées ;
-- **Calculateur de production** : graphe interactif basé sur 290 recettes officielles, sorties multiples, recettes alternatives, sources externes et mode Entrées/Sorties ;
+- **Calculateur de production** : graphe interactif basé sur 290 recettes officielles (dont 113 alternatives), sorties multiples, sources externes, modes Entrées/Sorties, sauvegarde et chaînage des productions, verrouillage des alternatives et optimisation auto des recettes, panneau usines à construire, Somersloops et éclats de charge réglés par machine ;
 - **Carte interactive** : 608 ressources, 118 disques durs, 106 somersloops et 1 242 slugs, avec zoom, déplacement, filtres et coordonnées monde.
 
 L’interface utilise un thème sombre premium responsive, des panneaux glassmorphism et des accents orange. Les URLs directes `#items`, `#recipes`, `#buildings`, `#production` et `#map` sont supportées.

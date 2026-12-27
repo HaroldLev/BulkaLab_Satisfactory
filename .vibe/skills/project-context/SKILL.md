@@ -71,7 +71,7 @@ Au début de chaque session, lis ces fichiers dans l'ordre :
 
 - Ce projet est un **outil communautaire non officiel**
 - Satisfactory est une marque de **Coffee Stain Studios AB**
-- Les pages initiales contiennent 122 items, 157 recettes et 55 bâtiments ; le calculateur utilise `production-data.json` avec 168 items, 290 recettes et 11 bâtiments ; les assets et la carte viennent de la version **1.2.5.3**
+- Les pages initiales contiennent 122 items, 157 recettes et 55 bâtiments ; le calculateur utilise `production-data.json` avec 169 items, 290 recettes dont 113 alternatives et 11 bâtiments ; les assets et la carte viennent de la version **1.2.5.3**
 - Ne pas confondre les pages initiales, le dataset officiel du calculateur et l’extraction Docs complète
 - Pour toute modification du calculateur, lire `docs/production-calculator.md` et exécuter `npm run test:production`
 - Conserver les fallbacks à initiales pour les correspondances incertaines

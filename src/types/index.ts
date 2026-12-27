@@ -164,9 +164,9 @@ export function productionPerMin(recipe: Recipe, clock = 100): number {
   return (60 / recipe.time) * mainOutput.amount * (clock / 100)
 }
 
-/** Consommation d'énergie avec overclocking (exposant 2.321928) */
+/** Consommation d'énergie avec overclocking (exposant 1.321929, Docs 1.2.5.3) */
 export function powerWithClock(basePower: number, clock: number): number {
-  return basePower * Math.pow(clock / 100, 2.321928)
+  return basePower * Math.pow(clock / 100, 1.321929)
 }
 
 /** Nombre de bâtiments nécessaires pour un objectif de production */

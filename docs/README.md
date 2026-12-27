@@ -5,7 +5,7 @@
 - [Project Overview](../context/project-overview.md) — état actuel, vision et roadmap ;
 - [Données du jeu](../context/satisfactory-game-data.md) — pages initiales, dataset du calculateur et extraction complète ;
 - [Stack technique](../context/tech-stack.md) — technologies, navigation, solveur et projection de la carte ;
-- [Calculateur de production](production-calculator.md) — usage, algorithme, données, puissance et limites ;
+- [Calculateur de production](production-calculator.md) — usage, sauvegarde et chaînage, recettes et optimisation, usines à construire, Somersloops/éclats, algorithme, données, puissance et limites ;
 - [Assets du jeu](game-assets.md) — sources locales, extraction, optimisation, droits et redistribution.
 
 ## Skills Vibe
