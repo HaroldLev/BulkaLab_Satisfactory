@@ -1,0 +1,8 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mistralai/mistral-vibe/main/schemas/config.schema.json",
+  "skills": {
+    "paths": [
+      ".vibe/skills"
+    ]
+  }
+}
