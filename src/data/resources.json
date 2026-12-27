@@ -1,0 +1,16 @@
+[
+  { "id": "iron-node", "name": "Iron Deposit", "nameFr": "Gisement de fer", "item": "iron-ore", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "deposit", "extractor": "miner-mk1" },
+  { "id": "copper-node", "name": "Copper Deposit", "nameFr": "Gisement de cuivre", "item": "copper-ore", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "deposit", "extractor": "miner-mk1" },
+  { "id": "limestone-node", "name": "Limestone Deposit", "nameFr": "Gisement de calcaire", "item": "limestone", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "deposit", "extractor": "miner-mk1" },
+  { "id": "coal-node", "name": "Coal Deposit", "nameFr": "Gisement de charbon", "item": "coal", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "deposit", "extractor": "miner-mk1" },
+  { "id": "caterium-node", "name": "Caterium Deposit", "nameFr": "Gisement de caterium", "item": "caterium-ore", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "deposit", "extractor": "miner-mk1" },
+  { "id": "quartz-node", "name": "Quartz Deposit", "nameFr": "Gisement de quartz", "item": "raw-quartz", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "deposit", "extractor": "miner-mk1" },
+  { "id": "sulfur-node", "name": "Sulfur Deposit", "nameFr": "Gisement de soufre", "item": "sulfur", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "deposit", "extractor": "miner-mk1" },
+  { "id": "bauxite-node", "name": "Bauxite Deposit", "nameFr": "Gisement de bauxite", "item": "bauxite", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "deposit", "extractor": "miner-mk1" },
+  { "id": "sam-node", "name": "SAM Deposit", "nameFr": "Gisement de SAM", "item": "sam", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "deposit", "extractor": "miner-mk1" },
+  { "id": "uranium-node", "name": "Uranium Deposit", "nameFr": "Gisement d'uranium", "item": "uranium", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "deposit", "extractor": "miner-mk3" },
+  { "id": "oil-well", "name": "Oil Well", "nameFr": "Puits de pétrole", "item": "crude-oil", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "well", "extractor": "oil-extractor" },
+  { "id": "water-body", "name": "Water Body", "nameFr": "Plan d'eau", "item": "water", "purity": { "impure": 1, "normal": 1, "pure": 1 }, "type": "well", "extractor": "water-extractor" },
+  { "id": "nitrogen-geyser", "name": "Nitrogen Geyser", "nameFr": "Geyser d'azote", "item": "nitrogen-gas", "purity": { "impure": 0.5, "normal": 1, "pure": 2 }, "type": "geyser", "extractor": "nitrogen-pump" },
+  { "id": "geothermal-geyser", "name": "Geothermal Geyser", "nameFr": "Geyser géothermique", "item": "water", "purity": { "impure": 1, "normal": 1, "pure": 1 }, "type": "geyser", "extractor": "geothermal-generator" }
+]

@@ -1,0 +1,20 @@
+[
+  { "building": "biomass-burner", "fuel": "biomass", "powerOutput": 20, "consumptionPerMin": 15 },
+  { "building": "biomass-burner", "fuel": "leaves", "powerOutput": 20, "consumptionPerMin": 120 },
+  { "building": "biomass-burner", "fuel": "wood", "powerOutput": 20, "consumptionPerMin": 60 },
+  { "building": "biomass-burner", "fuel": "mycelia", "powerOutput": 20, "consumptionPerMin": 75 },
+  { "building": "biomass-burner", "fuel": "alien-remains", "powerOutput": 20, "consumptionPerMin": 37.5 },
+  { "building": "biomass-burner", "fuel": "solid-biofuel", "powerOutput": 20, "consumptionPerMin": 3 },
+
+  { "building": "coal-generator", "fuel": "coal", "powerOutput": 75, "consumptionPerMin": 15 },
+  { "building": "coal-generator", "fuel": "compacted-coal", "powerOutput": 75, "consumptionPerMin": 11.25 },
+  { "building": "coal-generator", "fuel": "petroleum-coke", "powerOutput": 75, "consumptionPerMin": 9.375 },
+
+  { "building": "fuel-generator", "fuel": "fuel", "powerOutput": 150, "consumptionPerMin": 12 },
+  { "building": "fuel-generator", "fuel": "turbofuel", "powerOutput": 150, "consumptionPerMin": 4.5 },
+  { "building": "fuel-generator", "fuel": "liquid-biofuel", "powerOutput": 150, "consumptionPerMin": 12 },
+  { "building": "fuel-generator", "fuel": "diluted-packaged-fuel", "powerOutput": 150, "consumptionPerMin": 24 },
+
+  { "building": "nuclear-power-plant", "fuel": "uranium-fuel-rod", "powerOutput": 2500, "consumptionPerMin": 0.2 },
+  { "building": "nuclear-power-plant", "fuel": "plutonium-fuel-rod", "powerOutput": 2500, "consumptionPerMin": 0.0667 }
+]

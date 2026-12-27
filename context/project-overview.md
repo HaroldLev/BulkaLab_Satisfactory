@@ -21,9 +21,9 @@ Créer une application web moderne et intuitive qui aide les joueurs de Satisfac
 
 ### Phase 1 — Fondations (en cours)
 - [x] Structure du projet et contexte IA
-- [ ] Base de données des items et recettes
+- [x] Base de données des items et recettes (122 items, 157 recettes, 55 bâtiments)
+- [x] Interface web de consultation (4 onglets)
 - [ ] Calculateur de production simple
-- [ ] Interface web de base
 
 ### Phase 2 — Calculateurs avancés
 - [ ] Calculateur de chaînes de production complexes
@@ -57,7 +57,22 @@ Les données du jeu (items, recettes, bâtiments) sont stockées dans :
 
 ## 📝 Notes de session
 
-### Session 2026-02-14
+### Session 2026-02-14 (2)
+- Installation de Node.js 26.15.1 via winget
+- Initialisation de l'app web : Vite 6 + React 18 + TypeScript + Tailwind CSS 3
+- Création de la base de données du jeu dans `src/data/` :
+  - `items.json` — 122 items (ressources, lingots, composants, fluides, combustibles, nucléaire, équipements)
+  - `recipes.json` — 157 recettes (standards + alternatives MAM)
+  - `buildings.json` — 55 bâtiments (production, énergie, extraction, logistique, stockage, utilitaires)
+  - `resources.json` — 14 gisements avec multiplicateurs de pureté
+  - `generator-fuels.json` — 15 combustibles de générateurs
+- Types TypeScript dans `src/types/index.ts` avec helpers de calcul (production/min, overclocking)
+- Interface web avec 4 onglets : Tableau de bord, Items, Recettes, Bâtiments
+- Thème sombre aux couleurs de Satisfactory (orange #fa9549)
+- Serveur dev : `npm run dev` → http://localhost:5173/
+- Validation : 0 erreur de référence entre recettes/items/bâtiments, tsc OK
+
+### Session 2026-02-14 (1)
 - Initialisation du projet
 - Création de la structure de dossiers
 - Création des skills de base
